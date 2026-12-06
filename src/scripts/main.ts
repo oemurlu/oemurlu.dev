@@ -94,11 +94,10 @@ const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) =
 const DURATION = 700;
 const bouncy = bezier(0.32, 1.18, 0.52, 1);
 
+const status = deck?.querySelector<HTMLElement>("[data-deck-status]");
 function markDots() {
-  dots.forEach((b, k) => {
-    b.classList.toggle("on", k === current);
-    b.setAttribute("aria-current", k === current ? "true" : "false");
-  });
+  dots.forEach((b, k) => b.classList.toggle("on", k === current));
+  if (status) status.textContent = `Project ${current + 1} of ${n}: ${cards[current].querySelector("h3")?.textContent ?? ""}`;
 }
 
 /* scrubbing: one continuous follower that glides toward the latest target (no restarts, no overshoot) */

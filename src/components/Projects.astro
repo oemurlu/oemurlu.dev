@@ -49,6 +49,7 @@ const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App St
   </div>
 
   <div class="deck rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects carousel. Use the left and right arrow keys to browse.">
+    <p class="sr-only" aria-live="polite" data-deck-status>Project 1 of {PROJECTS.length}: {PROJECTS[0].name}</p>
     <div class="deck-in">
       {
         PROJECTS.map((p, i) => (
@@ -71,8 +72,9 @@ const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App St
     </div>
     <div class="deck-bar">
       <button type="button" class="deck-nav" data-deck="-1" aria-label="Previous project">‹</button>
-      <div class="deck-dots">
-        {PROJECTS.map((p, i) => <button type="button" class:list={[{ on: i === 0 }]} data-dot={i} aria-label={p.name} />)}
+      {/* page dots are a pointer-only scrubber (like iOS); keyboard and screen reader users use the arrows */}
+      <div class="deck-dots" aria-hidden="true">
+        {PROJECTS.map((p, i) => <button type="button" class:list={[{ on: i === 0 }]} data-dot={i} tabindex="-1" aria-label={p.name} />)}
       </div>
       <button type="button" class="deck-nav" data-deck="1" aria-label="Next project">›</button>
     </div>
