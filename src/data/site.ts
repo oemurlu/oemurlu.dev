@@ -7,7 +7,7 @@ export const SITE = {
   role: "iOS Developer, Computer Engineer",
   title: "Osman Emre Ömürlü · iOS Developer",
   description:
-    "Osman Emre Ömürlü, iOS developer and computer engineer. iOS apps in Swift, UIKit and SwiftUI, from the first idea and architecture to the App Store release and every update after.",
+    "Osman Emre Ömürlü, iOS developer and computer engineer. iOS apps in Swift, UIKit and SwiftUI, from the first idea to the App Store release.",
   bio: "Computer engineer building products for real problems. Mostly on iOS, from the first idea and architecture to the release and every update after.",
   email: "oe.omurlu@gmail.com",
   year: 2026,

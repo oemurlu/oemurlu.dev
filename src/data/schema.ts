@@ -48,6 +48,7 @@ export function schemaGraph(portraitUrl: string) {
         inLanguage: "en",
         isPartOf: { "@id": `${SITE.url}/#website` },
         mainEntity: { "@id": person },
+        dateModified: new Date().toISOString().slice(0, 10),
         hasPart: PROJECTS.map((p) => ({ "@id": `${SITE.url}/#${p.id}` })),
       },
       ...PROJECTS.map((p) =>
