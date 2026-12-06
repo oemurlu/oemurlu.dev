@@ -321,7 +321,7 @@ dialog.sheet::backdrop { background: rgba(5, 5, 6, .75); backdrop-filter: blur(6
   .hero { grid-template-columns: 1fr; }
   .portrait { order: -1; width: min(200px, 55%); }
   .shelf { grid-template-columns: 1fr; padding: 24px; }
-  .shelf-icons { order: -1; height: 190px; }
+  .shelf-icons { order: -1; }
   .pc { padding: 20px 20px 0; }
   .deck { mask-image: none; }
   .deck-in { height: 420px; }
