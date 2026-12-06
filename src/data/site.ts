@@ -220,6 +220,12 @@ export const SPOTS: [number, number, number, number, number][] = [
   [4, 100, 60, 6, 0.4], [38, 100, 62, -5, 1.1], [72, 100, 58, 9, 0.7],
 ];
 
+/** banner icons on small screens: two staggered rows (5 + 4), [left %, top %] */
+export const MOBILE_SPOTS: [number, number][] = [
+  [0, 4], [25, 0], [50, 6], [75, 0], [100, 4],
+  [12.5, 100], [37.5, 94], [62.5, 100], [87.5, 94],
+];
+
 /* ---------- background ---------- */
 
 export type Entry = {

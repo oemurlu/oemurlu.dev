@@ -128,9 +128,20 @@ img { display: block; max-width: 100%; height: auto; }
 .shelf-txt p { font: 13px/1.4 var(--mono); color: var(--muted); }
 .shelf-txt b { color: var(--fg); font-weight: 500; }
 .shelf-icons { position: relative; height: 240px; margin: 0; padding: 0; list-style: none; }
-.shelf-icons li { display: contents; }
+/* each item is positioned by its own variables: desktop scatter (--x/--y), small screens two rows (--mx/--my) */
+.shelf-icons li {
+  --s: var(--sz); --px: var(--x); --py: var(--y);
+  position: absolute; width: var(--s); height: var(--s);
+  left: calc(var(--px) * (100% - var(--s)));
+  top: calc(var(--py) * (100% - var(--s) - 24px) + 4px);
+}
+/* the logo-colour glow sits behind every icon (always below all icons) and moves with it */
+.shelf-icons .glow {
+  position: absolute; left: 50%; top: 50%; width: 412px; height: 250px; translate: -50% -50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%);
+}
 .shelf-icons a {
-  position: absolute; width: var(--sz); height: var(--sz); transform: rotate(var(--r));
+  position: absolute; inset: 0; z-index: 1; transform: rotate(var(--r));
   transition: transform .3s cubic-bezier(.2, .8, .2, 1);
 }
 .shelf-icons img {
@@ -138,11 +149,11 @@ img { display: block; max-width: 100%; height: auto; }
   box-shadow: 0 0 0 1px var(--line), 0 14px 30px -12px rgba(0, 0, 0, .7);
 }
 .shelf-icons a:hover, .shelf-icons a:focus-visible { transform: rotate(0deg) scale(1.12); z-index: 2; }
-.shelf-icons span {
+.shelf-icons a > span {
   position: absolute; left: 50%; top: calc(100% + 8px); translate: -50%; white-space: nowrap;
   font: 11.5px/1 var(--mono); color: var(--muted);
 }
-.shelf-icons a.end span { left: auto; right: 0; translate: 0; }
+.shelf-icons a.end > span { left: auto; right: 0; translate: 0; }
 
 /* ---------- project card ---------- */
 .pc {
@@ -209,19 +220,13 @@ img { display: block; max-width: 100%; height: auto; }
   position: absolute; left: -58px; top: -4px; width: 40px; height: 40px; border-radius: 10px; overflow: hidden;
   background: var(--raise); border: 1px solid var(--line);
 }
-.mk img, .mk-inline img { width: 100%; height: 100%; object-fit: cover; }
+.mk img { width: 100%; height: 100%; object-fit: cover; }
 .mk.white img { background: #fff; }
 .ti .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.ti h4, .vol h4 { font-size: 16px; letter-spacing: -.01em; }
-.ti time, .vol time { font: 12.5px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
-.ti .org { color: var(--muted); font-size: 14.5px; }
+.ti h4, .ti time, .ti .org { color: var(--muted); font-size: 14.5px; }
+.ti .org a { transition: color .2s; }
+.ti .org a:hover { color: var(--fg); }
 .ti p { color: var(--muted); font-size: 14.5px; max-width: 58ch; margin-top: 2px; }
-.vol { display: grid; gap: 6px; }
-.vol .vh { display: flex; align-items: center; gap: 12px; }
-.vol .vh time { margin-left: auto; }
-.mk-inline { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); flex: none; }
-.vol .org { color: var(--muted); font-size: 14px; }
-.vol .note { margin-top: 6px; font-size: 14px; max-width: 60ch; color: var(--muted); }
 
 /* ---------- stack table ---------- */
 .stack { display: grid; border-top: 1px solid var(--line); margin: 1em 0; }
@@ -320,12 +325,23 @@ dialog.sheet::backdrop { background: rgba(5, 5, 6, .75); backdrop-filter: blur(6
 @media (max-width: 680px) {
   .hero { grid-template-columns: 1fr; }
   .portrait { order: -1; width: min(200px, 55%); }
-  .shelf { grid-template-columns: 1fr; padding: 24px; }
-  .shelf-icons { order: -1; }
+  /* banner: icons in two staggered rows on top, the line of text below */
+  .shelf { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 22px 20px 20px; }
+  .shelf-icons { order: -1; height: 132px; }
+  .shelf-icons li { --s: calc(var(--sz) * .78); --px: var(--mx); --py: var(--my); top: calc(var(--py) * (100% - var(--s))); }
+  .shelf-icons .glow { width: 240px; height: 150px; }
+  .shelf-icons a > span { display: none; }
+  .shelf-txt { gap: 4px; }
+  .shelf-txt h3 { font-size: clamp(13px, 4.2vw, 17px); max-width: none; letter-spacing: -.02em; white-space: nowrap; }
   .pc { padding: 20px 20px 0; }
   .deck { mask-image: none; }
-  .deck-in { height: 420px; }
-  .stack div { grid-template-columns: 1fr; gap: 2px; }
+  .deck-in { height: 330px; }
+  .deck .pc { width: 72vw; padding: 18px 18px 0; gap: 10px; }
+  .deck .pc h3 { font-size: 16px; }
+  .deck .pc .meta { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deck .pc p { font-size: 13.5px; }
+  .deck .pc .shots { gap: 8px; }
+  .stack div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .sd-dl { grid-template-columns: 1fr; gap: 2px; }
   .sd-dl dd { margin-bottom: 8px; }
 }

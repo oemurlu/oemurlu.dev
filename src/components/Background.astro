@@ -10,6 +10,19 @@ const LOGOS = { astopia, pau, pausiber };
 const groups: [string, Entry[]][] = [
   ["Work", WORK],
   ["Education", EDUCATION],
+  [
+    "Volunteering",
+    [
+      {
+        role: VOLUNTEERING.role,
+        org: `${VOLUNTEERING.name} · ${VOLUNTEERING.org}`,
+        date: VOLUNTEERING.date,
+        note: VOLUNTEERING.note,
+        logo: "pausiber",
+        href: VOLUNTEERING.href,
+      },
+    ],
+  ],
 ];
 ---
 
@@ -28,7 +41,15 @@ const groups: [string, Entry[]][] = [
                 <h4>{e.role}</h4>
                 <time>{e.date}</time>
               </div>
-              <div class="org">{e.org}</div>
+              <div class="org">
+                {e.href ? (
+                  <a href={e.href} target="_blank" rel="noopener">
+                    {e.org} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  e.org
+                )}
+              </div>
               <p>{e.note}</p>
             </li>
           ))}
@@ -36,16 +57,4 @@ const groups: [string, Entry[]][] = [
       </div>
     ))
   }
-  <div class="sec rv">
-    <h3 class="sh">Volunteering</h3>
-    <div class="vol">
-      <div class="vh">
-        <span class="mk-inline"><Logo src={pausiber} /></span>
-        <h4><a href={VOLUNTEERING.href} target="_blank" rel="noopener">{VOLUNTEERING.name} ↗</a> · {VOLUNTEERING.role}</h4>
-        <time>{VOLUNTEERING.date}</time>
-      </div>
-      <div class="org">{VOLUNTEERING.org}</div>
-      <p class="note">{VOLUNTEERING.note}</p>
-    </div>
-  </div>
 </Band>

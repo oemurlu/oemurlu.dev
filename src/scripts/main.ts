@@ -50,13 +50,18 @@ const dist = (k: number, pos: number) => {
   return d;
 };
 
+/* on narrow screens the front card is smaller and side cards sit further out, so they peek in from the edges */
+const narrow = matchMedia("(max-width: 680px)");
+narrow.addEventListener("change", () => lay(shownPos));
+
 /* lay the deck out around a (possibly fractional) position: side cards sit behind in real 3D and fade out */
 function lay(pos: number) {
+  const spread = narrow.matches ? 64 : 50;
   cards.forEach((c, k) => {
     const d = dist(k, pos);
     const ad = Math.abs(d);
     c.classList.toggle("cur", ad < 0.5);
-    c.style.transform = `translateX(calc(-50% + ${(d * 50).toFixed(3)}%)) translateZ(${(-Math.min(ad, 3.5) * 170).toFixed(2)}px)`;
+    c.style.transform = `translateX(calc(-50% + ${(d * spread).toFixed(3)}%)) translateZ(${(-Math.min(ad, 3.5) * 170).toFixed(2)}px)`;
     c.style.opacity = Math.max(0, 1 - Math.max(0, ad - 0.8) * 0.5).toFixed(3);
     /* as two cards meet, each one's inner half fades, so the swap blends instead of popping */
     const kx = Math.max(0, 1 - Math.abs(ad - 0.5) / 0.32);
