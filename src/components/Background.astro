@@ -1,0 +1,51 @@
+---
+import Band from "./Band.astro";
+import Logo from "./Logo.astro";
+import astopia from "../assets/logos/astopia.webp";
+import pau from "../assets/logos/pau.png";
+import pausiber from "../assets/projects/pausiberim/logo.png";
+import { EDUCATION, VOLUNTEERING, WORK, type Entry } from "../data/site";
+
+const LOGOS = { astopia, pau, pausiber };
+const groups: [string, Entry[]][] = [
+  ["Work", WORK],
+  ["Education", EDUCATION],
+];
+---
+
+<Band id="experience" label="Background">
+  {
+    groups.map(([title, items]) => (
+      <div class="sec rv">
+        <h3 class="sh">{title}</h3>
+        <ol class="tl">
+          {items.map((e) => (
+            <li class="ti">
+              <span class:list={["mk", { white: e.logo === "pau" }]}>
+                <Logo src={LOGOS[e.logo]} />
+              </span>
+              <div class="hd">
+                <h4>{e.role}</h4>
+                <time>{e.date}</time>
+              </div>
+              <div class="org">{e.org}</div>
+              <p>{e.note}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+  <div class="sec rv">
+    <h3 class="sh">Volunteering</h3>
+    <div class="vol">
+      <div class="vh">
+        <span class="mk-inline"><Logo src={pausiber} /></span>
+        <h4><a href={VOLUNTEERING.href} target="_blank" rel="noopener">{VOLUNTEERING.name} ↗</a> · {VOLUNTEERING.role}</h4>
+        <time>{VOLUNTEERING.date}</time>
+      </div>
+      <div class="org">{VOLUNTEERING.org}</div>
+      <p class="note">{VOLUNTEERING.note}</p>
+    </div>
+  </div>
+</Band>

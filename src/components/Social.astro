@@ -1,0 +1,33 @@
+---
+import { ICONS } from "../data/icons";
+import { LINKS, type Link } from "../data/site";
+
+interface Props {
+  mode: "both" | "icons";
+  links?: Link[];
+  class?: string;
+}
+const { mode, links = LINKS, class: extra = "" } = Astro.props;
+---
+
+<ul class:list={["social", mode, extra]}>
+  {
+    links.map((l, k) => (
+      <Fragment>
+        <li>
+          <a
+            href={l.href}
+            target={l.href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={l.href.startsWith("mailto:") ? undefined : "me noopener"}
+            aria-label={mode === "icons" ? l.label : undefined}
+            title={mode === "icons" ? l.label : undefined}
+          >
+            <Fragment set:html={ICONS[l.icon]} />
+            {mode === "both" && <span>{l.label}</span>}
+          </a>
+        </li>
+        {k === 2 && links.length > 3 && <li class="br" aria-hidden="true" />}
+      </Fragment>
+    ))
+  }
+</ul>

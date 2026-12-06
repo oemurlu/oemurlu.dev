@@ -1,0 +1,80 @@
+---
+import Band from "./Band.astro";
+import Logo from "./Logo.astro";
+import Shot from "./Shot.astro";
+import { BANNER_ORDER, PROJECTS, SPOTS } from "../data/site";
+
+const byId = new Map(PROJECTS.map((p) => [p.id, p]));
+const banner = BANNER_ORDER.map((id) => byId.get(id)!);
+const light = (c: string) => `color-mix(in srgb, ${c} 82%, white)`;
+/* one glow per app, in that app's logo colour, placed near its icon */
+const glow = banner
+  .map((a, i) => {
+    const [x, y] = SPOTS[i % SPOTS.length];
+    return `radial-gradient(24% 41% at ${+(48 + x * 0.48).toFixed(2)}% ${+(14 + y * 0.72).toFixed(2)}%, color-mix(in srgb, ${light(a.color)} 28%, transparent), transparent 72%)`;
+  })
+  .join(",");
+const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App Store" : "GitHub"}`;
+---
+
+<Band id="projects" label="Projects">
+  <div class="rv">
+    <div class="shelf" style={`background:${glow},var(--raise)`}>
+      <div class="shelf-txt">
+        <h3>Things I've built and shipped.</h3>
+        <p><b>{PROJECTS.length}</b> iOS</p>
+      </div>
+      <ul class="shelf-icons" aria-label="Project icons">
+        {
+          banner.map((a, i) => {
+            const [x, y, sz, r, d] = SPOTS[i % SPOTS.length];
+            return (
+              <li>
+                <a
+                  class:list={[{ end: x >= 90 }]}
+                  href={`#${a.id}`}
+                  data-project={a.id}
+                  aria-label={`${a.name}: open details`}
+                  style={`left:calc(${x / 100} * (100% - var(--sz)));top:calc(${y / 100} * (100% - var(--sz) - 24px) + 4px);--sz:${sz}px;--r:${r}deg;--d:${d}s`}
+                >
+                  <Logo src={a.logo} />
+                  <span aria-hidden="true">{a.name}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="deck rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects carousel. Use the left and right arrow keys to browse.">
+    <div class="deck-in">
+      {
+        PROJECTS.map((p, i) => (
+          <a class:list={["pc", { cur: i === 0 }]} href={`#${p.id}`} data-i={i} data-project={p.id} style={`--pc:${p.color}`} tabindex={i === 0 ? 0 : -1}>
+            <div class="hd">
+              <div class="lg"><Logo src={p.logo} /></div>
+              <div class="nm">
+                <h3>{p.name}</h3>
+                <span class="meta">{meta(p)}</span>
+              </div>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+            <p>{p.sub}</p>
+            <div class="shots" aria-hidden="true">
+              {p.shots.slice(0, 3).map((s) => <div><Shot src={s} alt="" /></div>)}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <div class="deck-bar">
+      <button type="button" class="deck-nav" data-deck="-1" aria-label="Previous project">‹</button>
+      <div class="deck-dots">
+        {PROJECTS.map((p, i) => <button type="button" class:list={[{ on: i === 0 }]} data-dot={i} aria-label={p.name} />)}
+      </div>
+      <button type="button" class="deck-nav" data-deck="1" aria-label="Next project">›</button>
+    </div>
+  </div>
+</Band>

@@ -1,0 +1,29 @@
+---
+import { Picture } from "astro:assets";
+import Social from "./Social.astro";
+import portrait from "../assets/img/portrait.jpg";
+import { HERO_LINKS, SITE } from "../data/site";
+---
+
+<section class="band" id="top" aria-label="Intro">
+  <div class="hero">
+    <div class="txt">
+      <h1>Osman Emre<br />Ömürlü</h1>
+      <p class="role">{SITE.role}</p>
+      <p class="bio">{SITE.bio}</p>
+      {HERO_LINKS !== "hidden" && <Social mode={HERO_LINKS} />}
+    </div>
+    <figure class="portrait">
+      <Picture
+        src={portrait}
+        alt={`Portrait of ${SITE.name}`}
+        widths={[200, 330, 400, 660]}
+        sizes="(max-width: 680px) min(200px, 55vw), 330px"
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+</section>
