@@ -6,7 +6,7 @@ import { schemaGraph } from "../data/schema";
 import portrait from "../assets/img/portrait.jpg";
 
 const canonical = new URL("/", Astro.site).href;
-const ogImage = new URL("/og.png", Astro.site).href;
+const ogImage = new URL("/og.jpg", Astro.site).href;
 const schemaPortrait = await getImage({ src: portrait, width: 600, format: "jpg" });
 const schema = schemaGraph(new URL(schemaPortrait.src, Astro.site).href);
 /* preload only the Latin files of the two weights above the fold; Latin Extended (Turkish letters) loads on demand.
@@ -46,8 +46,8 @@ const preloads = (fontData["--font-plex"] ?? [])
     <meta name="twitter:site" content="@oemurlu" />
     <meta name="twitter:creator" content="@oemurlu" />
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />

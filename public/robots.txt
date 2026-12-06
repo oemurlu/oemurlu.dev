@@ -1,0 +1,5 @@
+# Open to every crawler: search engines and answer engines alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://oemurlu.dev/sitemap-index.xml
