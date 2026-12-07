@@ -1,0 +1,20 @@
+---
+import Band from "./Band.astro";
+import Social from "./Social.astro";
+import { LINKS, SITE } from "../data/site";
+---
+
+<Band id="contact" label="Contact">
+  <div class="c-quiet rv">
+    <p class="c-lead">Have an idea or a question? Feel free to drop me a message.</p>
+    <a class="cta" href={`mailto:${SITE.email}`}>Send an email <b aria-hidden="true">↗</b></a>
+    <div class="c-find">
+      <span>or find me on</span>
+      <Social mode="icons" links={LINKS.filter((l) => l.icon !== "mail")} />
+    </div>
+  </div>
+  <footer>
+    <span>© {SITE.year} {SITE.name}</span>
+    <span>oemurlu.dev</span>
+  </footer>
+</Band>

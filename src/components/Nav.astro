@@ -1,0 +1,17 @@
+---
+const ITEMS = [
+  ["projects", "Projects"],
+  ["experience", "Background"],
+  ["stack", "Stack"],
+  ["contact", "Contact"],
+];
+---
+
+<header class="fnav">
+  <a class="me on" href="#top" data-s="top">oemurlu</a>
+  <nav aria-label="Sections">
+    <ul>
+      {ITEMS.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+    </ul>
+  </nav>
+</header>

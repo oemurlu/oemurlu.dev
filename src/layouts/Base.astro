@@ -1,0 +1,74 @@
+---
+import { Font, fontData, getImage } from "astro:assets";
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import { schemaGraph } from "../data/schema";
+import portrait from "../assets/img/portrait.jpg";
+
+interface Props {
+  title?: string;
+  noindex?: boolean;
+}
+const { title = SITE.title, noindex = false } = Astro.props;
+const canonical = new URL("/", Astro.site).href;
+const ogImage = new URL("/og.jpg", Astro.site).href;
+const schemaPortrait = await getImage({ src: portrait, width: 600, format: "jpg" });
+const schema = schemaGraph(new URL(schemaPortrait.src, Astro.site).href);
+/* preload only the Latin files of the two weights above the fold; Latin Extended (Turkish letters) loads on demand.
+   Each weight lists its Latin variant first in astro.config.mjs. */
+const seen = new Set<string>();
+const preloads = (fontData["--font-plex"] ?? [])
+  .filter((f) => (f.weight === "400" || f.weight === "500") && !seen.has(f.weight) && !!seen.add(f.weight))
+  .map((f) => f.src[0].url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={SITE.description} />
+    <meta name="author" content={SITE.name} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#0e0f11" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="oemurlu.dev" />
+    <meta property="og:title" content={SITE.title} />
+    <meta property="og:description" content={SITE.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Osman Emre" />
+    <meta property="profile:last_name" content="Ömürlü" />
+    <meta property="profile:username" content={SITE.handle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@oemurlu" />
+    <meta name="twitter:creator" content="@oemurlu" />
+    <meta name="twitter:title" content={SITE.title} />
+    <meta name="twitter:description" content={SITE.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`${SITE.name}, ${SITE.role}`} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
+
+    {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-plex" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

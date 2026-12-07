@@ -1,0 +1,60 @@
+---
+import Band from "./Band.astro";
+import Logo from "./Logo.astro";
+import astopia from "../assets/logos/astopia.webp";
+import pau from "../assets/logos/pau.png";
+import pausiber from "../assets/projects/pausiberim/logo.png";
+import { EDUCATION, VOLUNTEERING, WORK, type Entry } from "../data/site";
+
+const LOGOS = { astopia, pau, pausiber };
+const groups: [string, Entry[]][] = [
+  ["Work", WORK],
+  ["Education", EDUCATION],
+  [
+    "Volunteering",
+    [
+      {
+        role: VOLUNTEERING.role,
+        org: `${VOLUNTEERING.name} · ${VOLUNTEERING.org}`,
+        date: VOLUNTEERING.date,
+        note: VOLUNTEERING.note,
+        logo: "pausiber",
+        href: VOLUNTEERING.href,
+      },
+    ],
+  ],
+];
+---
+
+<Band id="experience" label="Background">
+  {
+    groups.map(([title, items]) => (
+      <div class="sec rv">
+        <h3 class="sh">{title}</h3>
+        <ol class="tl">
+          {items.map((e) => (
+            <li class="ti">
+              <span class:list={["mk", { white: e.logo === "pau" }]}>
+                <Logo src={LOGOS[e.logo]} />
+              </span>
+              <div class="hd">
+                <h4>{e.role}</h4>
+                <time>{e.date}</time>
+              </div>
+              <div class="org">
+                {e.href ? (
+                  <a href={e.href} target="_blank" rel="noopener">
+                    {e.org} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  e.org
+                )}
+              </div>
+              <p>{e.note}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+</Band>

@@ -1,0 +1,26 @@
+---
+import Band from "./Band.astro";
+import { STACK } from "../data/site";
+---
+
+<Band id="stack" label="Tech stack">
+  <dl class="stack rv">
+    {
+      STACK.map(([k, v]) => (
+        <div>
+          <dt>{k}</dt>
+          <dd>
+            {v.map((t, i) => (
+              <Fragment>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {i > 0 && <wbr />}
+                {t}
+                {i < v.length - 1 && <span class="sr-only">,</span>}
+              </Fragment>
+            ))}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Band>

@@ -1,0 +1,7 @@
+# Open to every crawler: search engines and answer engines alike.
+# Content may be indexed and quoted in AI answers, but not used for model training.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://oemurlu.dev/sitemap-index.xml
