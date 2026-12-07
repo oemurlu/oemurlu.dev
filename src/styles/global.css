@@ -274,6 +274,7 @@ dialog.sheet::backdrop { background: rgba(5, 5, 6, .75); backdrop-filter: blur(6
   font-size: 13px; line-height: 1; transition: color .2s, border-color .2s;
 }
 .sx:hover { color: var(--fg); border-color: var(--faint); }
+.sheet-in:focus { outline: none; }
 .sd { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .sd-h { display: flex; gap: 14px; align-items: center; padding-right: 48px; }
 .sd-h .lg { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--line); }
@@ -323,8 +324,13 @@ dialog.sheet::backdrop { background: rgba(5, 5, 6, .75); backdrop-filter: blur(6
   .fnav .me { display: none; }
 }
 @media (max-width: 680px) {
-  .hero { grid-template-columns: 1fr; }
+  /* hero on phones: portrait, name, role, bio and links centred */
+  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hero .txt { justify-items: center; }
+  .hero .bio { margin-inline: auto; }
   .portrait { order: -1; width: min(200px, 55%); }
+  .hero .social { justify-content: center; }
+  .social.both .br { display: none; }
   /* banner: icons in two staggered rows on top, the line of text below */
   .shelf { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 22px 20px 20px; }
   .shelf-icons { order: -1; height: 132px; }
@@ -334,10 +340,12 @@ dialog.sheet::backdrop { background: rgba(5, 5, 6, .75); backdrop-filter: blur(6
   .shelf-txt { gap: 4px; }
   .shelf-txt h3 { font-size: clamp(13px, 4.2vw, 17px); max-width: none; letter-spacing: -.02em; white-space: nowrap; }
   .pc { padding: 20px 20px 0; }
-  .deck { mask-image: none; }
+  /* carousel runs to the screen edges, so the side cards peek in instead of being cut by the page margin */
+  .deck { mask-image: none; margin-inline: -16px; }
   .deck-in { height: 330px; }
-  .deck .pc { width: 72vw; padding: 18px 18px 0; gap: 10px; }
+  .deck .pc { width: 68vw; padding: 18px 18px 0; gap: 10px; }
   .deck .pc h3 { font-size: 16px; }
+  .deck .pc .go { display: none; }
   .deck .pc .meta { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .deck .pc p { font-size: 13.5px; }
   .deck .pc .shots { gap: 8px; }

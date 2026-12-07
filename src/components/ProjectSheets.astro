@@ -9,7 +9,7 @@ import { PROJECTS } from "../data/site";
 {
   PROJECTS.map((p) => (
     <dialog class="sheet" id={`sheet-${p.id}`} aria-labelledby={`${p.id}-name`}>
-      <article class="sheet-in" id={p.id}>
+      <article class="sheet-in" id={p.id} tabindex="-1">
         <button class="sx" type="button" data-close aria-label="Close">
           ✕
         </button>

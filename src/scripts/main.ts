@@ -14,7 +14,11 @@ function openProject(id: string) {
   document.querySelectorAll<HTMLDialogElement>("dialog.sheet[open]").forEach((d) => d.close());
   sheet.showModal();
   const body = sheet.querySelector<HTMLElement>(".sheet-in");
-  if (body) body.scrollTop = 0;
+  if (body) {
+    body.scrollTop = 0;
+    /* focus the sheet itself, not the close button, so no focus ring shows on open; Tab still reaches the button */
+    body.focus({ preventScroll: true });
+  }
 }
 
 document.querySelectorAll<HTMLDialogElement>("dialog.sheet").forEach((sheet) => {
@@ -56,7 +60,7 @@ narrow.addEventListener("change", () => lay(shownPos));
 
 /* lay the deck out around a (possibly fractional) position: side cards sit behind in real 3D and fade out */
 function lay(pos: number) {
-  const spread = narrow.matches ? 64 : 50;
+  const spread = narrow.matches ? 72 : 50;
   cards.forEach((c, k) => {
     const d = dist(k, pos);
     const ad = Math.abs(d);
