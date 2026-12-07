@@ -263,7 +263,7 @@ export const VOLUNTEERING = {
   role: "Core Team Member",
   org: "Pamukkale University's software community",
   date: "2022 — now",
-  note: "With the team, I organized 5+ hackathons and helped run events like DevFest Denizli 2024. I also taught iOS Development and Git & GitHub workshops.",
+  note: "With the team, I organized hackathons, coding workshops and community events like DevFest. I also taught the iOS Development and Git & GitHub workshops myself.",
 };
 
 /* ---------- tech stack ---------- */
