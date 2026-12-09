@@ -2,7 +2,11 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-/** App and org logos share one 70/140 px rendition, so every place that shows a logo reuses the same file. */
+/**
+ * App and org logos share one rendition, so every place that shows a logo reuses the same file.
+ * The banner shows icons up to ~74 px, tilted and floating; tilting resamples the image, so the
+ * file is about 3x the shown size (96/192 px) to stay sharp on Retina screens.
+ */
 interface Props {
   src: ImageMetadata;
   alt?: string;
@@ -11,4 +15,4 @@ interface Props {
 const { src, alt = "", eager = false } = Astro.props;
 ---
 
-<Image src={src} alt={alt} width={70} height={70} densities={[1, 2]} format="webp" quality={82} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
+<Image src={src} alt={alt} width={96} height={96} densities={[1, 2]} format="webp" quality={90} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
