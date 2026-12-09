@@ -3,6 +3,23 @@
     <channel>
         <title>KeyBrush</title>
         <item>
+            <title>1.0.1</title>
+            <pubDate>Thu, 10 Dec 2026 01:35:36 +0300</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>KeyBrush 1.0.1</h2>
+<ul>
+  <li>Settings › General has a new Updates section: see your version and check for updates right there.</li>
+</ul>
+]]></description>
+            <enclosure url="https://oemurlu.dev/keybrush/KeyBrush-1.0.1.dmg" length="3471160" type="application/octet-stream" sparkle:edSignature="NTNY/zAiu0UGX53ozUK/vAQNG462qQrwCWE6KUv0p3zm0/exavXYHeKJ+ftI3NatV3iB70L/06RYDgqYlK4BDw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://oemurlu.dev/keybrush/KeyBrush4-3.delta" sparkle:deltaFrom="3" length="40810" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="L+LtwSjzaeFemDz8Va43/mqp9RTOKbKaiCU9JcSn5JV4RCGinktCTClWKJJGkQBMAk0xDJhCW5vSY8lOMiurBA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.0</title>
             <pubDate>Wed, 09 Dec 2026 21:40:22 +0300</pubDate>
             <sparkle:version>3</sparkle:version>
