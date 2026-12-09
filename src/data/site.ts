@@ -6,6 +6,8 @@ export const SITE = {
   handle: "oemurlu",
   role: "iOS Developer, Computer Engineer",
   title: "Osman Emre Ömürlü · iOS Developer",
+  /* browser tab and search result title: the domain first, then the name for name searches */
+  docTitle: "oemurlu.dev · Osman Emre Ömürlü, iOS Developer",
   description:
     "Osman Emre Ömürlü, iOS developer and computer engineer. iOS apps in Swift, UIKit and SwiftUI, from the first idea to the App Store release.",
   bio: "Computer engineer building products for real problems. Mostly on iOS, from the first idea and architecture to the release and every update after.",
