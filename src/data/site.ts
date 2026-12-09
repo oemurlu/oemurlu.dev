@@ -87,37 +87,22 @@ const RAW: ProjectInput[] = [
     logoFile: "logo.jpg",
   },
   {
-    id: "dergice",
-    name: "dergiCE",
-    year: "2024",
-    store: true,
-    link: "https://apps.apple.com/tr/app/dergice/id6475283036",
-    tag: "Freelance",
-    sub: "Freelance magazine and news app, with push notifications for every new article.",
-    color: "rgb(254, 62, 85)",
+    id: "keybrush",
+    name: "KeyBrush",
+    year: "2026",
+    store: false,
+    platform: "macOS",
+    link: "https://oemurlu.dev/keybrush/",
+    tag: "Open source",
+    sub: "Mac app that locks the keyboard, mouse and trackpad while you clean your Mac.",
+    color: "rgb(52, 108, 235)",
     did: [
-      ["Architecture", "Lightweight MVC container app."],
-      ["Platform", "WebView-based content, OneSignal push notifications, StoreKit."],
+      ["Lock engine", "Active HID event tap on its own thread, global hotkeys off and kiosk mode, so no key or click gets through."],
+      ["Safety", "Always unlocks on a timer; hold-to-unlock gesture; Touch ID; the Touch Bar is blanked during a lock."],
+      ["Distribution", "Developer ID signing, notarization, DMG and Sparkle auto-updates with EdDSA-signed releases."],
+      ["Quality", "Swift 6 strict concurrency, MVVM + coordinator, system APIs behind protocols, 137 Swift Testing unit tests."],
     ],
-    stack: ["MVC", "WebView", "OneSignal", "StoreKit"],
-    logoFile: "logo.png",
-  },
-  {
-    id: "zirve20",
-    name: "Zirve20",
-    year: "2025",
-    store: true,
-    link: "https://apps.apple.com/tr/app/zirve20-%C3%B6zel-g%C3%BCvenlik/id6741827835",
-    tag: "Freelance",
-    sub: "Freelance app for a security company: shift schedules and QR code check-in.",
-    color: "rgb(9, 97, 47)",
-    did: [
-      ["Team", "A team of 3. I built the iOS app, with one backend and one Android developer."],
-      ["UI", "SwiftUI with MVVM, 21 views."],
-      ["Features", "Shift schedules for security staff and QR code check-in (CodeScanner)."],
-      ["Networking", "Alamofire-based API client."],
-    ],
-    stack: ["MVVM", "SwiftUI", "QR Code Scanner"],
+    stack: ["Swift 6", "SwiftUI + AppKit", "MVVM + Coordinator", "CGEventTap", "Swift Testing", "Sparkle", "Notarization", "6 languages"],
     logoFile: "logo.png",
   },
   {
@@ -138,22 +123,19 @@ const RAW: ProjectInput[] = [
     logoFile: "logo.png",
   },
   {
-    id: "keybrush",
-    name: "KeyBrush",
-    year: "2026",
-    store: false,
-    platform: "macOS",
-    link: "https://oemurlu.dev/keybrush/",
-    tag: "Open source",
-    sub: "Mac app that locks the keyboard, mouse and trackpad while you clean your Mac.",
-    color: "rgb(52, 108, 235)",
+    id: "dergice",
+    name: "dergiCE",
+    year: "2024",
+    store: true,
+    link: "https://apps.apple.com/tr/app/dergice/id6475283036",
+    tag: "Freelance",
+    sub: "Freelance magazine and news app, with push notifications for every new article.",
+    color: "rgb(254, 62, 85)",
     did: [
-      ["Lock engine", "Active HID event tap on its own thread, global hotkeys off and kiosk mode, so no key or click gets through."],
-      ["Safety", "Always unlocks on a timer; hold-to-unlock gesture; Touch ID; the Touch Bar is blanked during a lock."],
-      ["Distribution", "Developer ID signing, notarization, DMG and Sparkle auto-updates with EdDSA-signed releases."],
-      ["Quality", "Swift 6 strict concurrency, MVVM + coordinator, system APIs behind protocols, 137 Swift Testing unit tests."],
+      ["Architecture", "Lightweight MVC container app."],
+      ["Platform", "WebView-based content, OneSignal push notifications, StoreKit."],
     ],
-    stack: ["Swift 6", "SwiftUI + AppKit", "MVVM + Coordinator", "CGEventTap", "Swift Testing", "Sparkle", "Notarization", "6 languages"],
+    stack: ["MVC", "WebView", "OneSignal", "StoreKit"],
     logoFile: "logo.png",
   },
   {
@@ -170,6 +152,24 @@ const RAW: ProjectInput[] = [
       ["Quality & CI/CD", "XCTest; CI/CD to TestFlight with GitHub Actions and Fastlane."],
     ],
     stack: ["Modular (SPM)", "MVVM-C", "Repository", "DI", "async/await", "Swift 6", "XCTest", "Fastlane", "GitHub Actions"],
+    logoFile: "logo.png",
+  },
+  {
+    id: "zirve20",
+    name: "Zirve20",
+    year: "2025",
+    store: true,
+    link: "https://apps.apple.com/tr/app/zirve20-%C3%B6zel-g%C3%BCvenlik/id6741827835",
+    tag: "Freelance",
+    sub: "Freelance app for a security company: shift schedules and QR code check-in.",
+    color: "rgb(9, 97, 47)",
+    did: [
+      ["Team", "A team of 3. I built the iOS app, with one backend and one Android developer."],
+      ["UI", "SwiftUI with MVVM, 21 views."],
+      ["Features", "Shift schedules for security staff and QR code check-in (CodeScanner)."],
+      ["Networking", "Alamofire-based API client."],
+    ],
+    stack: ["MVVM", "SwiftUI", "QR Code Scanner"],
     logoFile: "logo.png",
   },
   {
@@ -229,22 +229,18 @@ const RAW: ProjectInput[] = [
 /** where a project lives, shown next to its year */
 export const where = (p: Pick<Project, "store" | "platform">) => (p.store ? "App Store" : p.platform === "macOS" ? "macOS" : "GitHub");
 
-/** carousel order: the four featured apps first, then the rest */
+/** carousel and banner order: the banner reads left to right, top row first */
 export const PROJECTS: Project[] = RAW.map(({ logoFile, ...p }) => ({
   ...p,
   logo: img(p.id, logoFile),
   shots: screenshots(p.id),
 }));
 
-/** banner order: the order icons are scattered in (matches the prototype) */
-export const BANNER_ORDER = ["pautopia", "pausiberim", "zirve20", "dergice", "rickandmorty", "videogames", "foodorder", "movieworld", "bazaarbundle", "keybrush"];
-
-/** scattered banner icons: [left %, top %, size px, rotation deg, float delay s] */
+/** scattered banner icons in reading order (4 top, 3 middle, 3 bottom): [left %, top %, size px, rotation deg, float delay s] */
 export const SPOTS: [number, number, number, number, number][] = [
-  [6, 8, 64, -8, 0], [40, 0, 58, 6, 0.6], [74, 10, 70, -4, 1.2],
-  [22, 52, 56, 7, 0.9], [56, 46, 58, -6, 1.5], [92, 72, 54, 8, 0.3],
+  [5, 6, 64, -8, 0], [39, 0, 68, 6, 0.6], [72, 10, 64, -4, 1.2], [95, -3, 60, 5, 1.8],
+  [22, 52, 56, 7, 0.9], [53, 51, 58, -6, 1.5], [92, 72, 54, 8, 0.3],
   [4, 100, 60, 6, 0.4], [38, 100, 62, -5, 1.1], [72, 100, 58, 9, 0.7],
-  [94, 0, 66, 5, 1.8],
 ];
 
 /** banner icons on small screens: two staggered rows (5 + 5), [left %, top %] */
