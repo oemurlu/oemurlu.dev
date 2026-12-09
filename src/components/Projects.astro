@@ -2,10 +2,9 @@
 import Band from "./Band.astro";
 import Logo from "./Logo.astro";
 import Shot from "./Shot.astro";
-import { BANNER_ORDER, MOBILE_SPOTS, PROJECTS, SPOTS, where } from "../data/site";
+import { MOBILE_SPOTS, PROJECTS, SPOTS, where } from "../data/site";
 
-const byId = new Map(PROJECTS.map((p) => [p.id, p]));
-const banner = BANNER_ORDER.map((id) => byId.get(id)!);
+const banner = PROJECTS.slice(0, SPOTS.length);
 /* each icon carries its own glow, in that app's logo colour (lightened), so the glows follow the icons on every screen size */
 const light = (c: string) => `color-mix(in srgb, ${c} 82%, white)`;
 const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${where(p)}`;
