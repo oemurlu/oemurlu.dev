@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   noindex?: boolean;
 }
-const { title = SITE.title, noindex = false } = Astro.props;
+const { title = SITE.docTitle, noindex = false } = Astro.props;
 const canonical = new URL("/", Astro.site).href;
 const ogImage = new URL("/og.jpg", Astro.site).href;
 const schemaPortrait = await getImage({ src: portrait, width: 600, format: "jpg" });
@@ -57,6 +57,7 @@ const preloads = (fontData["--font-plex"] ?? [])
     <meta name="twitter:image:alt" content={`${SITE.name}, ${SITE.role}`} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
