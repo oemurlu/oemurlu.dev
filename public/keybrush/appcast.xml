@@ -1,0 +1,24 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>KeyBrush</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Wed, 09 Dec 2026 21:40:22 +0300</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>KeyBrush 1.0.0</h2>
+<p>The first public release.</p>
+<ul>
+  <li>Locks the keyboard, trackpad, mouse and Touch Bar while you clean your Mac.</li>
+  <li>Signed and notarized by Apple.</li>
+  <li>New versions arrive through the app (Check for Updates).</li>
+</ul>
+<p>Thanks to everyone who tested the betas.</p>
+]]></description>
+            <enclosure url="https://oemurlu.dev/keybrush/KeyBrush-1.0.0.dmg" length="3469536" type="application/octet-stream" sparkle:edSignature="U1GIQ0pm+FC1ZZ041JOSm5kFxvhxHz59PrKCSKSd93oYKQfPzWGJyKwOxZ2vJPm/34UQCKJ61CFCtjUwcfEGBg=="/>
+        </item>
+    </channel>
+</rss>
