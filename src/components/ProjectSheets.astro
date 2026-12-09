@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Logo from "./Logo.astro";
 import { ICONS } from "../data/icons";
-import { PROJECTS } from "../data/site";
+import { PROJECTS, where } from "../data/site";
 ---
 
 {/* every project's details are plain HTML in the page (readable without JavaScript); a sheet opens one of them */}
@@ -18,14 +18,14 @@ import { PROJECTS } from "../data/site";
             <div class="lg"><Logo src={p.logo} /></div>
             <div>
               <h2 id={`${p.id}-name`}>{p.name}</h2>
-              <p>{[p.store ? "App Store" : "GitHub", p.year, p.tag].filter(Boolean).join(" · ")}</p>
+              <p>{[where(p), p.year, p.tag].filter(Boolean).join(" · ")}</p>
             </div>
           </header>
           <p class="sd-sub">{p.sub}</p>
           <div class="sd-row">
             <a class="cta" href={p.link} target="_blank" rel="noopener">
-              <Fragment set:html={p.store ? ICONS.apple : ICONS.github} />
-              {p.store ? "View on App Store" : "View on GitHub"}
+              <Fragment set:html={p.store || p.platform === "macOS" ? ICONS.apple : ICONS.github} />
+              {p.store ? "View on App Store" : p.platform === "macOS" ? "Download for Mac" : "View on GitHub"}
               <b aria-hidden="true">↗</b>
             </a>
           </div>

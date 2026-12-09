@@ -52,13 +52,13 @@ export function schemaGraph(portraitUrl: string) {
         hasPart: PROJECTS.map((p) => ({ "@id": `${SITE.url}/#${p.id}` })),
       },
       ...PROJECTS.map((p) =>
-        p.store
+        p.store || p.platform === "macOS"
           ? {
-              "@type": "MobileApplication",
+              "@type": p.store ? "MobileApplication" : "SoftwareApplication",
               "@id": `${SITE.url}/#${p.id}`,
               name: p.name,
               description: p.sub,
-              operatingSystem: "iOS",
+              operatingSystem: p.platform ?? "iOS",
               installUrl: p.link,
               url: p.link,
               author: { "@id": person },
