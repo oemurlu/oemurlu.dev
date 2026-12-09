@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyBrush · Lock your keyboard while you clean your Mac</title>
+<meta name="description" content="KeyBrush locks the keyboard, mouse, trackpad and Touch Bar while you wipe your Mac. Free and open source for macOS.">
+<link rel="canonical" href="https://oemurlu.dev/keybrush/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeyBrush">
+<meta property="og:title" content="KeyBrush · Lock your keyboard while you clean your Mac">
+<meta property="og:description" content="KeyBrush locks the keyboard, mouse, trackpad and Touch Bar while you wipe your Mac. Free and open source for macOS.">
+<meta property="og:url" content="https://oemurlu.dev/keybrush/">
+<meta property="og:image" content="https://oemurlu.dev/keybrush/assets/demo-locked.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/keybrush/assets/app-icon.png">
+<link rel="icon" href="/keybrush/assets/app-icon.png">
+<link rel="preload" href="/keybrush/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/keybrush/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/keybrush/fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/keybrush/fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/keybrush/fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(/keybrush/fonts/inter-tight-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/keybrush/fonts/inter-tight-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(/keybrush/fonts/inter-tight-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f6f8;color:#0f172a;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.2,.9,.3,1.2);--ink:#0f172a;--mute:#475569;--line:#e2e6ec;--blue:#2563eb}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.display{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-0.04em;line-height:1.02}
+h2.display{font-size:clamp(38px,5vw,56px);margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{color:#fff;box-shadow:0 10px 24px -12px #0f172a99}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-light:hover{color:var(--ink)}
+
+/* Nav: frosted glass that picks up the colour of what scrolls under it */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 16px}
+.nav-bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;border-radius:999px;
+ background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);
+ border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 30px -12px rgba(15,23,42,.18);transition:background .3s,box-shadow .3s}
+.nav.scrolled .nav-bar{background:rgba(255,255,255,.45);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 36px -14px rgba(15,23,42,.28)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand img{width:28px;height:28px}
+.nav-links{display:flex;gap:28px;font-size:14px}
+.nav-links a{color:#334155;text-decoration:none}.nav-links a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:9px 18px;border-radius:999px;font-size:14px}
+@media (max-width:640px){.nav-links{display:none}}
+
+/* Hero */
+.hero{padding:170px 0 0;text-align:center}
+.hero h1{margin:0 auto;max-width:900px;font-size:clamp(52px,8vw,92px);line-height:.98}
+.hero h1 span{color:var(--blue)}
+.hero .lead{margin:28px auto 0;max-width:560px;color:var(--mute);font-size:19px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero .meta{margin:14px 0 0;font-size:13px;color:#64748b}
+
+/* Video stage + macOS-style notifications */
+.stage{position:relative;margin:80px auto 0;transform-origin:50% 0;will-change:transform}
+.screen{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 50px 100px -50px rgba(15,23,42,.45)}
+.screen video{display:block;width:100%;height:auto}
+.note{position:absolute;z-index:3;width:min(340px,80vw);display:grid;grid-template-columns:38px 1fr;gap:10px 12px;align-items:start;padding:12px 14px 13px;border-radius:20px;text-align:left;
+ background:rgba(248,248,250,.72);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+ box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.7) inset,0 2px 6px rgba(15,23,42,.06),0 22px 48px -18px rgba(15,23,42,.35);
+ color:#111827;line-height:1.3;opacity:0;transform:translateY(16px) scale(.92);transition:opacity .55s var(--ease) var(--d,0ms),transform .8s var(--pop) var(--d,0ms)}
+.note.shown{opacity:1;transform:none}
+.note img{width:38px;height:38px}
+.note .top{display:flex;justify-content:space-between;font-size:12px;color:#6b7280;margin-bottom:1px}
+.note .top b{font-weight:600;color:#4b5563;letter-spacing:.02em;text-transform:uppercase;font-size:11px}
+.note .t{font-size:14px;font-weight:600}
+.note .b{font-size:13px;color:#4b5563;margin-top:1px}
+.note .bar{grid-column:2;height:4px;border-radius:4px;background:rgba(15,23,42,.08);overflow:hidden;margin-top:-2px}
+.note .bar i{display:block;height:100%;width:100%;background:var(--blue);border-radius:4px;transform-origin:0 50%}
+.n1{right:-36px;top:8%}.n2{left:-44px;top:44%}.n3{right:6%;bottom:-30px}
+.kc{display:inline-block;font:600 11px Inter;border:1px solid #cbd2dc;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff;color:#111827;vertical-align:1px}
+@media (max-width:900px){.n1{right:8px}.n2{left:8px}.n3{right:8px}}
+
+section.block{padding-top:160px}
+.intro{text-align:center}
+.intro p{margin:16px auto 0;max-width:540px;color:var(--mute);font-size:18px}
+.ink{background:linear-gradient(90deg,var(--blue) 0 50%,#a3b1c6 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.4s var(--ease) .2s}
+.ink.shown{background-position:0 0}
+
+/* Mini live visuals shared by both feature layouts */
+.viz{height:120px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid #d5dbe4;color:#64748b;background:transparent;transition:all .4s var(--ease)}
+.chip i{width:7px;height:7px;border-radius:50%;background:#cbd5e1;transition:background .4s}
+.chip.on{color:var(--ink);border-color:#bcd0fb;background:#eef3ff}
+.chip.on i{background:var(--blue);box-shadow:0 0 0 4px #2563eb22}
+.clock{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;font-size:64px;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;line-height:1}
+.clock-wrap{display:flex;flex-direction:column;gap:12px;width:100%;max-width:260px}
+.track{height:4px;border-radius:4px;background:#e2e8f0;overflow:hidden}
+.track i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%}
+.keys{display:flex;align-items:center;gap:10px}
+.key{font:600 22px Inter;width:64px;height:58px;display:flex;align-items:center;justify-content:center;border:1px solid #cfd6e0;border-bottom-width:4px;border-radius:14px;background:#fff;color:var(--ink);transition:transform .15s,border-bottom-width .15s}
+.key small{font-size:10px;font-weight:500;color:#94a3b8;position:absolute;margin-top:34px}
+.keys.press .key{transform:translateY(3px);border-bottom-width:1px}
+.hold{display:flex;flex-direction:column;gap:12px}
+.hold-label{font-size:13px;color:#64748b;display:flex;gap:8px;align-items:center}
+.hold-label .ok{color:#15803d;font-weight:600;opacity:0;transition:opacity .3s}
+.hold.done .ok{opacity:1}
+
+/* Layout A: numbered rows */
+.rows{margin-top:64px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px 1fr 1fr;gap:32px;align-items:center;padding:40px 0;border-bottom:1px solid var(--line)}
+.row .n{font:600 14px 'Inter Tight',Inter;color:var(--blue);letter-spacing:.04em}
+.row h3{margin:0 0 6px;font-family:'Inter Tight',Inter,sans-serif;font-size:30px;letter-spacing:-0.03em;font-weight:600}
+.row p{margin:0;color:var(--mute);max-width:420px}
+@media (max-width:820px){.row{grid-template-columns:1fr;gap:16px}}
+
+/* Layout B: one rail, three stops */
+.rail{position:relative;margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.rail-line{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.rail-line i{display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--rp,0))}
+.stop{position:relative;padding-top:52px}
+.dot{position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#f5f6f8;border:2px solid #cbd5e1;transition:all .4s var(--ease)}
+.stop.lit .dot{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px #2563eb1f}
+.stop .lab{font:600 13px Inter;color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+.stop h3{margin:8px 0 6px;font-family:'Inter Tight',Inter,sans-serif;font-size:26px;letter-spacing:-0.03em;font-weight:600}
+.stop p{margin:0 0 24px;color:var(--mute);font-size:16px}
+@media (max-width:820px){.rail{grid-template-columns:1fr}.rail-line{display:none}}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq .sub{margin:14px 0 36px;text-align:center;color:var(--mute);font-size:16px}
+details{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 28px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary .pm{color:var(--blue);font-size:26px;line-height:1;transition:transform .25s var(--ease)}
+details[open] .pm{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mute);font-size:16px}
+details[open] p{animation:open .45s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+
+/* CTA A: quiet centred */
+.cta-a{text-align:center}
+.cta-a img{width:104px;height:104px}
+.cta-a h2{margin-top:18px}
+.cta-a p{margin:14px 0 30px;color:var(--mute)}
+.cta-a .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* CTA B: one line between two rules */
+.cta-b{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta-b .l{display:flex;align-items:center;gap:22px}
+.cta-b img{width:72px;height:72px}
+.cta-b h2{font-size:clamp(30px,4vw,44px)}
+.cta-b p{margin:6px 0 0;color:#64748b;font-size:15px}
+
+.breathe{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.05}}
+
+/* Footer */
+footer{margin-top:160px;border-top:1px solid var(--line);background:#eef0f4}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:56px 24px 40px}
+.foot h4{margin:0 0 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.foot ul a{color:#334155;text-decoration:none}.foot ul a:hover{color:var(--ink);text-decoration:underline}
+.foot .tag{margin:12px 0 0;color:#64748b;font-size:15px;max-width:260px}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 24px 28px;border-top:1px solid var(--line);font-size:14px;color:#64748b}
+.legal a{color:#475569}
+.totop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d5dbe4;background:#fff;color:var(--ink);font:500 14px Inter;cursor:pointer}
+.totop:hover{border-color:#94a3b8}
+@media (max-width:820px){.foot{grid-template-columns:1fr 1fr}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d,0ms),transform .9s var(--pop) var(--d,0ms)}
+.rv.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.rv,.note{opacity:1;transform:none;transition:none}.ink{background-position:0 0;transition:none}
+ .breathe{animation:none}.stage{transform:none!important}.rail-line i{transform:scaleX(1)}}
+
+.opt[hidden]{display:none!important}
+.opts{margin-top:64px}
+.tn{font:600 13px Inter;color:var(--blue);letter-spacing:.04em}
+
+/* F1 tabs */
+.tabs{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:40px;align-items:stretch}
+.tablist{display:flex;flex-direction:column;gap:6px}
+.tab{all:unset;cursor:pointer;position:relative;display:flex;gap:16px;padding:20px 20px 22px;border-radius:18px;color:#64748b;transition:background .3s,color .3s}
+.tab:hover{background:#eceff4}
+.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tab b{display:block;font-family:'Inter Tight',Inter;font-size:22px;letter-spacing:-0.02em;color:inherit}
+.tab .td{display:block;max-height:0;overflow:hidden;opacity:0;font-size:15px;line-height:1.5;color:var(--mute);transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 #e2e6ec,0 12px 30px -18px #0f172a40}
+.tab.on .td{max-height:120px;opacity:1;margin-top:6px}
+.tp{position:absolute;left:20px;right:20px;bottom:10px;height:2px;border-radius:2px;background:transparent;overflow:hidden}
+.tab.on .tp{background:#e2e8f0}
+.tp i{display:block;height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.tabstage{border-radius:28px;background:radial-gradient(120% 90% at 80% 0%,#e4ecfb 0,#eef1f6 45%,#e9edf3 100%);padding:40px;display:flex;align-items:center;justify-content:center;min-height:440px;position:relative;overflow:hidden}
+.tabstage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0f172a14 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.win{position:relative;width:100%;max-width:520px;height:320px;border-radius:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:0 0 0 .5px #0f172a22,0 30px 60px -30px #0f172a55}
+.win-bar{display:flex;gap:7px;padding:14px 16px}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#e2e5ea}
+.win-bar i:nth-child(1){background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.scene{position:absolute;inset:40px 24px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s var(--ease),transform .6s var(--pop);pointer-events:none}
+.scene.on{opacity:1;transform:none}
+.devs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%}
+.dev{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:104px;border-radius:14px;background:#f5f7fa;font-size:13px;font-weight:500;color:#64748b;transition:all .4s var(--ease)}
+.dev svg{fill:none;stroke:#94a3b8;stroke-width:2.2;stroke-linecap:round;transition:stroke .4s}
+.dev em{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .45s var(--pop)}
+.dev.on{background:#eaf0ff;color:var(--ink)}.dev.on svg{stroke:var(--blue)}.dev.on em{transform:scale(1)}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#e2e8f0}.ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:540.4;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font:600 48px 'Inter Tight';letter-spacing:-0.04em;font-variant-numeric:tabular-nums;line-height:1}
+.ring .sm{font-size:13px;color:#64748b;margin-top:6px}
+.press{display:flex;align-items:center;gap:14px}
+.pk{position:relative;width:96px;height:88px;border-radius:18px;background:#fff;border:1px solid #cfd6e0;border-bottom-width:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 32px Inter;color:var(--ink);transition:transform .15s,border-bottom-width .15s,border-color .3s}
+.pk small{font-size:11px;font-weight:500;color:#94a3b8;margin-top:2px}
+.press.down .pk{transform:translateY(5px);border-bottom-width:1px;border-color:#9db8f5}
+.plus{color:#94a3b8;font-size:20px}
+.pbar{width:220px;height:6px;border-radius:6px;background:#e2e8f0;overflow:hidden;margin-top:26px}
+.pbar i{display:block;height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.pdone{margin:12px 0 0;font-size:14px;color:#64748b}
+.pdone b{color:#15803d;margin-left:6px;opacity:0;transition:opacity .3s}
+.scene.ok .pdone b{opacity:1}
+@media (max-width:900px){.tabs{grid-template-columns:1fr}}
+
+/* shared laptop/keyboard drawing */
+.laptop{width:100%;max-width:640px;margin:0 auto}
+.deck{position:relative;background:linear-gradient(180deg,#e9ecf1,#dfe3ea);border-radius:22px 22px 30px 30px;padding:22px 22px 18px;box-shadow:0 1px 0 #fff inset,0 40px 70px -40px #0f172a66}
+.kb{background:#1e2430;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.kr{display:flex;gap:5px}
+.k{height:34px;border-radius:6px;background:#2c3341;box-shadow:0 1.5px 0 #10141b;color:#94a3b8;font:500 10px Inter;display:flex;align-items:flex-end;justify-content:flex-start;padding:4px 6px;min-width:0;overflow:hidden;transition:background .5s,color .5s,box-shadow .5s,transform .15s}
+.kr.fn .k{height:20px}
+.k.cmd{font-size:13px;align-items:center;justify-content:center}
+.pad{width:42%;height:120px;margin:16px auto 0;border-radius:12px;background:linear-gradient(180deg,#e3e7ed,#d8dde5);box-shadow:0 0 0 1px #c9cfd9 inset;transition:box-shadow .5s,background .5s}
+.kb-badge{position:absolute;left:50%;top:44%;translate:-50% -50%;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 14px Inter;opacity:0;scale:.85;transition:opacity .4s,scale .5s var(--pop)}
+.kb-badge.lock{background:rgba(15,23,42,.86);color:#fff;backdrop-filter:blur(8px)}
+.kb-badge.free{background:#16a34a;color:#fff}
+.kb-timer{position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 20px 40px -18px #0f172a66;display:flex;align-items:center;justify-content:center;opacity:0;scale:.6;transition:opacity .4s,scale .5s var(--pop)}
+.kb-timer svg{position:absolute;inset:8px;transform:rotate(-90deg)}
+.kb-timer circle{fill:none;stroke-width:8}
+.kb-timer .bg{stroke:#e2e8f0}.kb-timer .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset 1s linear}
+.kb-timer span{font:600 20px 'Inter Tight';font-variant-numeric:tabular-nums}
+/* states */
+.laptop[data-state="locked"] .k,.laptop[data-state="timer"] .k,.laptop[data-state="cmd"] .k{background:#262c38;color:#4b5563}
+.laptop[data-state="locked"] .kb-badge.lock{opacity:1;scale:1}
+.laptop[data-state="locked"] .pad,.laptop[data-state="timer"] .pad,.laptop[data-state="cmd"] .pad{box-shadow:0 0 0 1px #c9cfd9 inset,0 0 0 4px #2563eb22}
+.laptop[data-state="timer"] .kb-timer{opacity:1;scale:1}
+.laptop[data-state="cmd"] .k.cmd{background:var(--blue);color:#fff;box-shadow:0 0 0 4px #2563eb44,0 1.5px 0 #1e40af;animation:hold 3.4s var(--ease) infinite}
+@keyframes hold{0%,8%{transform:none}12%,85%{transform:translateY(2px)}90%,100%{transform:none}}
+.laptop[data-state="free"] .k{background:#2c3341;color:#cbd5e1}
+.laptop[data-state="free"] .kb-badge.free{opacity:1;scale:1}
+
+/* F2 story */
+.story{display:grid;grid-template-columns:1.15fr 1fr;gap:56px}
+.story-vis{position:sticky;top:120px;height:calc(100vh - 160px);display:flex;align-items:center}
+.story-steps{padding:12vh 0}
+.sstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.sstep.on{opacity:1}
+.sstep h3{margin:10px 0 10px;font-family:'Inter Tight',Inter;font-size:40px;letter-spacing:-0.035em;line-height:1.05;font-weight:600}
+.sstep p{margin:0;color:var(--mute);font-size:18px;max-width:420px}
+@media (max-width:900px){.story{grid-template-columns:1fr}.story-vis{top:80px;height:auto;padding:16px 0;background:#f5f6f8;z-index:2}.sstep{min-height:50vh}}
+
+/* F3 numbers band */
+.band{display:grid;grid-template-columns:repeat(3,1fr);border-radius:36px;overflow:hidden;background:#0b1220;color:#fff;position:relative}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% -20%,#2563eb55,transparent 60%);pointer-events:none}
+.stat{position:relative;padding:56px 40px 52px}
+.stat+.stat{border-left:1px solid #ffffff17}
+.num{display:flex;align-items:baseline;gap:6px;font-family:'Inter Tight',Inter;font-weight:600;letter-spacing:-0.05em;line-height:1}
+.num b{font-size:clamp(72px,9vw,120px);font-weight:600;font-variant-numeric:tabular-nums}
+.num small{font-size:28px;color:#93b4ff;letter-spacing:-0.02em}
+.stat h3{margin:18px 0 8px;font-size:19px;font-weight:600}
+.stat p{margin:0;color:#94a3b8;font-size:15px;max-width:260px}
+@media (max-width:820px){.band{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid #ffffff17}}
+
+/* F4 annotated keyboard */
+.anno{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.anno-vis{position:relative}
+.spot{all:unset;cursor:pointer;position:absolute;width:30px;height:30px;translate:-50% -50%;z-index:3}
+.spot span{position:absolute;inset:0;border-radius:50%;background:var(--blue);color:#fff;font:600 13px Inter;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 8px 18px -6px #2563eb99;transition:scale .3s var(--pop)}
+.spot::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:#2563eb55;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.spot.on span,.spot:hover span{scale:1.2}
+.spot:focus-visible span{outline:2px solid var(--ink);outline-offset:3px}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.legend li{display:flex;gap:14px;padding:14px 16px;border-radius:16px;transition:background .3s;cursor:default}
+.legend li.on{background:#fff;box-shadow:0 1px 0 #e2e6ec,0 10px 24px -16px #0f172a40}
+.legend .sn{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #cbd5e1;color:#64748b;font:600 12px Inter;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.legend li.on .sn{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend b{font-size:17px}
+.legend p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.anno .spot{opacity:0;scale:.4;transition:opacity .4s var(--d,0ms),scale .6s var(--pop) var(--d,0ms)}
+.anno.shown .spot{opacity:1;scale:1}
+@media (max-width:900px){.anno{grid-template-columns:1fr}}
+
+/* C1 soft banner with floating keys */
+.cta1{position:relative;overflow:hidden;text-align:center;border-radius:40px;padding:80px 32px 72px;background:radial-gradient(80% 90% at 50% 0%,#dfe8fb 0,#eef2f8 50%,#f1f3f7 100%);border:1px solid #e1e6ee}
+.cta1 img{width:112px;height:112px;position:relative}
+.cta1 h2{margin-top:18px;position:relative}
+.cta1 h2 span{color:var(--blue)}
+.cta1 p{margin:16px auto 30px;color:var(--mute);position:relative}
+.cta1 .meta{margin:14px 0 0;font-size:13px;color:#64748b}
+.cta1 .ctas,.cta3 .ctas,.cta2 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.fk{position:absolute;min-width:64px;height:58px;padding:0 16px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;border:1px solid #d5dbe4;border-bottom-width:4px;font:600 20px Inter;color:#94a3b8;box-shadow:0 20px 30px -20px #0f172a40}
+@media (max-width:820px){.fk{display:none}}
+
+/* C2 dark banner with the lock screen */
+.cta2{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;border-radius:40px;overflow:hidden;background:#0b1220;color:#fff;position:relative}
+.cta2::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 50%,#2563eb40,transparent 70%);pointer-events:none}
+.c2-copy{padding:64px 0 64px 56px;position:relative}
+.c2-copy img{width:84px;height:84px}
+.c2-copy h2{margin-top:18px}
+.c2-copy h2 span{color:#7aa2ff}
+.c2-copy p{margin:14px 0 28px;color:#94a3b8}
+.c2-copy .ctas{justify-content:flex-start}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{color:var(--ink)}
+.btn-ghost{color:#fff;border:1px solid #ffffff33}.btn-ghost:hover{color:#fff;border-color:#ffffff66}
+.c2-shot{position:relative;align-self:stretch;min-height:380px}
+.c2-shot img{position:absolute;left:8%;top:12%;width:120%;border-radius:18px;box-shadow:0 0 0 1px #ffffff1f,0 40px 80px -30px #000;transform:perspective(1400px) rotateY(-14deg) rotateX(4deg);transform-origin:0 50%}
+@media (max-width:820px){.cta2{grid-template-columns:1fr}.c2-copy{padding:48px 28px 0}.c2-shot{min-height:240px}}
+
+/* C3 keycaps */
+.cta3{text-align:center;border-radius:40px;padding:72px 24px;background:#fff;border:1px solid #e1e6ee}
+.caps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.cap{width:64px;height:62px;border-radius:14px;background:#f8fafc;border:1px solid #d5dbe4;border-bottom-width:5px;display:flex;align-items:center;justify-content:center;font:600 24px 'Inter Tight';color:var(--ink);animation:tap 3.2s var(--ease) infinite;animation-delay:calc(var(--i) * 110ms);animation-play-state:paused}
+.cta3.shown .cap{animation-play-state:running}
+@keyframes tap{0%,30%,100%{transform:none;border-bottom-width:5px;background:#f8fafc;color:var(--ink)}8%,18%{transform:translateY(4px);border-bottom-width:1px;background:var(--blue);color:#fff;border-color:#1d4ed8}}
+.cta3 p{margin:14px 0 28px;color:var(--mute)}
+@media (max-width:640px){.cap{width:36px;height:40px;font-size:16px;border-radius:9px}}
+
+/* design switcher */
+.switcher{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(15,23,42,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 20px 40px -16px #0f172a88;color:#cbd5e1;font:500 12px Inter;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}
+.switcher .sl{text-transform:uppercase;letter-spacing:.08em;font-size:10px;color:#94a3b8;margin-left:6px}
+.seg{display:flex;gap:2px;background:#ffffff14;border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;color:#cbd5e1;font:500 13px Inter}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.seg button:focus-visible{outline:2px solid #93b4ff}
+@media (prefers-reduced-motion:reduce){.cap,.laptop .k.cmd,.spot::before{animation:none!important}}
+
+/* F3 map with 3 steps under the keyboard */
+.anno3{grid-template-columns:1fr;gap:56px;max-width:820px;margin:0 auto}
+.anno3 .laptop{max-width:760px}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps3 li{cursor:pointer;outline:none;opacity:.45;transition:opacity .4s}
+.steps3 li.on,.steps3 li:hover,.steps3 li:focus-visible{opacity:1}
+.steps3 .bar{display:block;height:3px;border-radius:3px;background:#e2e8f0;overflow:hidden;margin-bottom:16px}
+.steps3 .bar i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.steps3 li.done .bar i{transform:scaleX(1)}
+.steps3 b{display:block;margin:6px 0 6px;font-family:'Inter Tight',Inter;font-size:24px;letter-spacing:-0.025em}
+.steps3 p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.anno3 .spot[data-spot="2"]{z-index:4}
+@media (max-width:820px){.steps3{grid-template-columns:1fr}}
+
+/* F4 sentences */
+.say{display:flex;flex-direction:column;gap:clamp(56px,9vh,96px);max-width:1000px}
+.say .big{margin:0;font-family:'Inter Tight',Inter;font-weight:600;font-size:clamp(34px,5.2vw,64px);line-height:1.18;letter-spacing:-0.04em}
+.say .w{color:#c3ccd8;transition:color .5s var(--ease)}
+.say .w.lit{color:var(--ink)}
+.say .small{margin:18px 0 0;color:var(--mute);font-size:18px;max-width:520px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) .3s,transform .7s var(--ease) .3s}
+.say .line.shown .small{opacity:1;transform:none}
+.tok{display:inline-flex;align-items:center;gap:.22em;vertical-align:.04em;padding:.06em .38em .08em .28em;border-radius:.4em;background:#fff;border:1px solid #dbe1ea;box-shadow:0 10px 24px -16px #0f172a55;font-size:.72em;letter-spacing:-0.02em;color:var(--ink);
+ opacity:0;scale:.6;rotate:-4deg;transition:opacity .4s var(--ease) calc(var(--t)*140ms + 200ms),scale .6s var(--pop) calc(var(--t)*140ms + 200ms),rotate .6s var(--pop) calc(var(--t)*140ms + 200ms)}
+.line.shown .tok{opacity:1;scale:1;rotate:0deg}
+.tok svg{width:1em;height:1em;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.tok-time{font-variant-numeric:tabular-nums;color:var(--blue)}
+.tring{width:.8em;height:.8em;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p,1)*360deg),#e2e8f0 0);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%)}
+.tok-key{min-width:1.3em;justify-content:center;border-bottom-width:4px;padding:.04em .3em}
+.line.shown .tok-key{animation:keyhold 3.4s var(--ease) 1s infinite}
+.line.shown .tok-key+.w+.tok-key{animation-delay:1s}
+@keyframes keyhold{0%,8%{transform:none;border-bottom-width:4px;background:#fff;color:var(--ink)}12%,80%{transform:translateY(3px);border-bottom-width:1px;background:var(--blue);color:#fff;border-color:#1d4ed8}88%,100%{transform:none}}
+
+/* F5 scroll-scrubbed timeline */
+.tl{height:260vh;position:relative}
+.tl-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.tl-head{display:flex;align-items:baseline;justify-content:space-between}
+.tl-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:600 14px Inter;background:#e2e8f0;color:#475569;transition:background .4s,color .4s}
+.tl-pill.locked{background:var(--ink);color:#fff}.tl-pill.free{background:#16a34a;color:#fff}
+.tl-clock{font:600 clamp(64px,10vw,128px)/1 'Inter Tight';letter-spacing:-0.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl-track{position:relative;height:6px;border-radius:6px;background:#e2e8f0;margin:12px 12px 20px}
+.tl-fill{position:absolute;inset:0;border-radius:6px;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tl-knob{position:absolute;top:50%;left:calc(var(--p,0)*100%);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:6px solid var(--blue);box-shadow:0 6px 16px -6px #2563eb99}
+.tl-mark{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#f5f6f8;border:2px solid #cbd5e1;transition:all .3s}
+.tl-mark.on{background:var(--blue);border-color:var(--blue)}
+.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.tl-col{opacity:.28;transform:translateY(14px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.tl-col:nth-child(2){text-align:center}.tl-col:nth-child(3){text-align:right}
+.tl-col:nth-child(2) p{margin-inline:auto}.tl-col:nth-child(3) p{margin-left:auto}
+.tl-col.on{opacity:1;transform:none}
+.tl-col h3{margin:8px 0;font-family:'Inter Tight',Inter;font-size:28px;letter-spacing:-0.03em;line-height:1.1}
+.tl-col p{margin:0;color:var(--mute);font-size:16px;max-width:320px}
+@media (max-width:820px){.tl-cols{grid-template-columns:1fr;gap:18px}.tl-col,.tl-col:nth-child(2),.tl-col:nth-child(3){text-align:left}.tl-col p{margin:0}}
+@media (prefers-reduced-motion:reduce){.tok,.say .small{opacity:1;scale:1;rotate:0deg;transform:none;transition:none}.tok-key{animation:none!important}.say .w{color:var(--ink)}}
+
+.amap{grid-template-columns:1.35fr 1fr;gap:56px}
+.amap .spot::before{animation:none;opacity:0}
+.amap .spot span{opacity:.45;transition:opacity .3s,scale .3s var(--pop)}
+.amap .spot.on span{opacity:1}
+.amap .spot.on::before{opacity:1;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+/* "all locked" strip */
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:500 13px Inter;background:#fff;border:1px solid #dbe1ea;color:#94a3b8;transition:background .4s,color .4s,border-color .4s,translate .5s var(--pop),opacity .4s}
+.legend li.on .lk{background:var(--ink);border-color:var(--ink);color:#fff;animation:lkpop .55s var(--pop) both;animation-delay:calc(var(--i)*140ms + 150ms)}
+@keyframes lkpop{0%{opacity:0;translate:0 8px;scale:.8;background:#fff;color:#94a3b8;border-color:#dbe1ea}60%{opacity:1;scale:1.06}100%{opacity:1;translate:0 0;scale:1}}
+/* legend with a progress line on the active row */
+.amap .legend li{position:relative;cursor:pointer;outline:none}
+.amap .legend li:focus-visible{box-shadow:0 0 0 2px var(--blue)}
+.lp{position:absolute;left:56px;right:16px;bottom:8px;height:2px;border-radius:2px;overflow:hidden;opacity:0;transition:opacity .3s}
+.amap .legend li.on .lp{opacity:1;background:#e2e8f0}
+.lp i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+/* trackpad state */
+.laptop[data-state="pad"] .k,.laptop[data-state="all"] .k{background:#262c38;color:#4b5563}
+.laptop[data-state="all"] .kb-badge.lock{opacity:1;scale:1}
+.laptop[data-state="all"] .pad,.laptop[data-state="cmd"] .pad{box-shadow:0 0 0 1px #9db8f5 inset,0 0 0 4px #2563eb22}
+.laptop[data-state="pad"] .pad{background:linear-gradient(180deg,#dbe6fb,#cfdcf5);box-shadow:0 0 0 1px #9db8f5 inset,0 0 0 5px #2563eb2e}
+@media (max-width:900px){.amap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.lk{transition:none;animation:none!important}.laptop .k{animation:none!important}}
+
+/* pinned block: the map stays centred while a short scroll steps 1 -> 4 */
+.pin{position:relative;height:calc(var(--h,600px) + var(--extra,120vh))}
+.pin-in{position:sticky;top:var(--top,80px)}
+@media (max-width:900px){.pin{height:auto}.pin-in{position:static}}
+/* hero: keep the timer note off the video's centred titles */
+.n2{top:auto;bottom:25%}
+.n1{top:15%}
+.n3{bottom:-22px}
+@media (min-width:1241px){.n2{left:-78px}.n1{right:-60px}.n3{right:-40px}}
+
+.foot li.fact{color:#64748b}
+.totop{min-height:44px;padding:0 4px;border:0;background:none;color:#64748b;font:500 14px Inter;transition:color .2s}
+.totop:hover{color:var(--ink);border:0}
+.totop svg{transition:translate .25s var(--ease)}.totop:hover svg{translate:0 -2px}
+/* ---------- mobile ---------- */
+.hero{padding-left:24px;padding-right:24px}
+@media (max-width:640px){
+ .wrap{padding:0 20px}.hero{padding:124px 20px 0}
+ .hero .lead{font-size:17px;margin-top:20px}
+ .hero .ctas{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
+ .hero .ctas .btn{justify-content:center}
+ section.block{padding-top:112px}
+ /* notifications sit under the video instead of covering it */
+ .stage{margin-top:56px}
+ .stage .note{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;margin:10px 6px 0}
+ .stage .note.n1{margin-top:-22px}
+ .foot{grid-template-columns:1fr 1fr;gap:28px 20px;padding:44px 20px 32px}
+ .foot>div:first-child{grid-column:1/-1}
+ .legal{flex-direction:column;align-items:flex-start;gap:10px}
+ .cta1{padding:56px 20px 48px;border-radius:28px}
+ .cta1 .ctas{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
+ .cta1 .ctas .btn{justify-content:center}
+}
+@media (max-width:900px){
+ /* keyboard stays at the top while the steps scroll under it */
+ .amap{gap:20px}
+ .amap .anno-vis{position:sticky;top:78px;z-index:2;align-self:start;padding:10px 0 14px;background:linear-gradient(#f5f6f8 85%,#f5f6f800)}
+ .amap .legend li{padding:16px 14px}
+}
+@media (max-width:640px){
+ .amap .laptop .deck{padding:12px 12px 10px;border-radius:16px 16px 20px 20px}
+ .amap .kb{padding:5px;gap:3px;border-radius:8px}
+ .amap .kr{gap:3px}
+ .amap .k{height:17px;border-radius:3px;font-size:0;padding:0}
+ .amap .kr.fn .k{height:10px}
+ .amap .k.cmd{font-size:9px}
+ .amap .pad{height:54px;margin-top:9px;border-radius:8px}
+ .amap .kb-badge{padding:6px 11px;font-size:12px}
+ .amap .kb-timer{width:60px;height:60px;right:8px;top:8px;z-index:2}
+ .amap .spot:nth-of-type(3){left:80%!important;top:10%!important}
+ .amap .kb-timer span{font-size:14px}
+ .amap .kb-timer svg{inset:5px}
+ .amap .spot{width:24px;height:24px}
+ .amap .spot span{font-size:11px;box-shadow:0 0 0 3px #fff,0 6px 14px -6px #2563eb99}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-bar">
+<a class="brand" href="#top"><img src="/keybrush/assets/app-icon.png" alt="">KeyBrush</a>
+<nav class="nav-links" aria-label="Sections"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/oemurlu/KeyBrush">GitHub</a></nav>
+<a class="btn btn-dark" href="#download">Download</a>
+</div></header>
+
+<main id="top">
+<section class="hero wrap">
+<h1 class="display rv">Clean your keyboard.<br><span>Type nothing.</span></h1>
+<p class="lead rv" style="--d:90ms">KeyBrush locks the keyboard, mouse and trackpad while you wipe your Mac. No stray apps, no half-sent messages.</p>
+<div class="ctas rv" style="--d:180ms"><a class="btn btn-dark" href="/keybrush/KeyBrush-1.0.0.dmg" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Download for Mac</a><a class="btn btn-light" href="https://github.com/oemurlu/KeyBrush"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Source on GitHub</a></div>
+<p class="meta rv" style="--d:240ms">Free · macOS 15.6+ · Apple Silicon</p>
+<div class="stage">
+<div class="screen"><video src="/keybrush/assets/keybrush-demo.mp4" poster="/keybrush/assets/demo-locked.jpg" autoplay muted loop playsinline aria-label="Demo: the same wipe without and with KeyBrush"></video></div>
+<div class="note n1" style="--d:200ms" aria-hidden="true"><img src="/keybrush/assets/app-icon.png" alt=""><div><div class="top"><b>KeyBrush</b><span>now</span></div><div class="t">Keyboard and trackpad locked</div><div class="b">Wipe away. Nothing will be typed.</div></div></div>
+<div class="note n2" style="--d:650ms" aria-hidden="true"><img src="/keybrush/assets/app-icon.png" alt=""><div><div class="top"><b>KeyBrush</b><span>now</span></div><div class="t">Unlocks in <span data-count>0:30</span></div><div class="b">Your Mac comes back on its own.</div></div><span class="bar"><i data-countbar></i></span></div>
+<div class="note n3" style="--d:1100ms" aria-hidden="true"><img src="/keybrush/assets/app-icon.png" alt=""><div><div class="top"><b>KeyBrush</b><span>now</span></div><div class="t">Done early?</div><div class="b">Hold <span class="kc">⌘</span> + <span class="kc">⌘</span> for 3 seconds to unlock.</div></div></div>
+</div>
+</section>
+<section id="features" class="block wrap"><div class="intro"><h2 class="display rv"><span class="ink">Locks everything.</span><br>Gets out of the way after.</h2>
+<p class="rv" style="--d:100ms">Pick what to lock, set a timer, wipe. Get out whenever you like.</p></div><div class="opts"><div class="pin"><div class="pin-in"><div class="anno amap">
+<div class="anno-vis"><div class="laptop amap-kb" aria-hidden="true">
+<div class="deck"><div class="kb"><div class="kr fn"><span class="k " style="flex:1.4">esc</span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span></div><div class="kr"><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1.5">delete</span></div><div class="kr"><span class="k " style="flex:1.5">tab</span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span></div><div class="kr"><span class="k " style="flex:1.8">caps</span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1.8">return</span></div><div class="kr"><span class="k " style="flex:2.35">shift</span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:2.35">shift</span></div><div class="kr"><span class="k " style="flex:1">fn</span><span class="k " style="flex:1">ctrl</span><span class="k " style="flex:1">opt</span><span class="k cmd" style="flex:1.35">⌘</span><span class="k space" style="flex:5.2"></span><span class="k cmd" style="flex:1.35">⌘</span><span class="k " style="flex:1">opt</span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span><span class="k " style="flex:1"></span></div></div><div class="pad"></div>
+<span class="kb-badge lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+<span class="kb-badge free"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Unlocked</span>
+<div class="kb-timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><span data-kbcount>0:30</span></div>
+</div></div><button class="spot" style="left:22%;top:20%" aria-label="Everything locks"><span>1</span></button><button class="spot" style="left:50%;top:86%" aria-label="Every key, every click"><span>2</span></button><button class="spot" style="left:89%;top:-6%" aria-label="A timer you pick"><span>3</span></button><button class="spot" style="left:31%;top:62%" aria-label="Hold to unlock"><span>4</span></button></div>
+<div class="aside">
+<ol class="legend"><li data-state="all" tabindex="0"><span class="sn">1</span><div><b>Everything locks</b><div class="lks" aria-label="Keyboard, trackpad, mouse and Touch Bar are locked"><span class="lk" style="--i:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Keyboard</span><span class="lk" style="--i:1"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Trackpad</span><span class="lk" style="--i:2"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Mouse</span><span class="lk" style="--i:3"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Touch Bar</span><span class="lk" style="--i:4"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Every key</span></div></div><i class="lp"><i></i></i></li><li data-state="pad" tabindex="0"><span class="sn">2</span><div><b>Every key, every click</b><p>Letters, Esc, F-keys and media keys. Clicks, scrolls and gestures too. Built-in or external, wired or Bluetooth.</p></div><i class="lp"><i></i></i></li><li data-state="timer" tabindex="0"><span class="sn">3</span><div><b>A timer you pick</b><p>15 seconds to 5 minutes. It unlocks on its own, never later than 10 minutes.</p></div><i class="lp"><i></i></i></li><li data-state="cmd" tabindex="0"><span class="sn">4</span><div><b>Hold to unlock</b><p>Done early? Hold Left ⌘ + Right ⌘, or press and hold the trackpad or mouse button, for 3 seconds.</p></div><i class="lp"><i></i></i></li></ol>
+</div>
+</div></div></div></div></section>
+<section id="faq" class="block wrap faq"><h2 class="display rv" style="text-align:center">FAQ</h2>
+<p class="sub rv">Something missing? <a href="https://github.com/oemurlu/KeyBrush/issues">Open an issue</a>.</p><details class="rv" style="--d:0ms"><summary><span>What if I can't unlock it?</span><span class="pm" aria-hidden="true">+</span></summary><p>The lock always ends when the timer runs out, and it never lasts more than 10 minutes. You can also hold the mouse button or Left ⌘ + Right ⌘ for 3 seconds.</p></details><details class="rv" style="--d:70ms"><summary><span>Why does it ask for Accessibility access?</span><span class="pm" aria-hidden="true">+</span></summary><p>macOS needs it before any app can stop key presses and clicks. KeyBrush uses it only during a lock. Nothing is recorded or sent.</p></details><details class="rv" style="--d:140ms"><summary><span>Does it lock my external keyboard?</span><span class="pm" aria-hidden="true">+</span></summary><p>Yes. Every keyboard, mouse and trackpad, wired or Bluetooth. The Touch Bar too, if you want.</p></details><details class="rv" style="--d:210ms"><summary><span>Which Macs are supported?</span><span class="pm" aria-hidden="true">+</span></summary><p>Apple silicon Macs (M1 and later) with macOS 15.6 or later.</p></details><details class="rv" style="--d:280ms"><summary><span>How do updates work?</span><span class="pm" aria-hidden="true">+</span></summary><p>KeyBrush checks for a new version once a day and asks before installing. Every update is signed, and it never checks during a lock.</p></details><details class="rv" style="--d:350ms"><summary><span>Is it free?</span><span class="pm" aria-hidden="true">+</span></summary><p>Yes. Free and open source under the MIT license. No account, no ads, no tracking.</p></details></section>
+<section id="download" class="block wrap"><div class="opt">
+<div class="cta1"><span class="fk" style="left:7%;top:20%;transform:rotate(-12deg)" data-depth="0.18">⌘</span><span class="fk" style="left:13%;bottom:16%;transform:rotate(8deg)" data-depth="0.1">esc</span><span class="fk" style="right:9%;top:16%;transform:rotate(10deg)" data-depth="0.14">⌥</span><span class="fk" style="right:6%;bottom:20%;transform:rotate(-6deg)" data-depth="0.22">space</span>
+<img class="breathe" src="/keybrush/assets/app-icon.png" alt="KeyBrush app icon">
+<h2 class="display">Ready for a clean Mac?<br><span>It's free.</span></h2>
+<p>No account, no ads, no tracking. Signed and notarized by Apple.</p>
+<div class="ctas"><a class="btn btn-dark" href="/keybrush/KeyBrush-1.0.0.dmg" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Download for Mac</a><a class="btn btn-light" href="https://github.com/oemurlu/KeyBrush"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Source on GitHub</a></div>
+<p class="meta">macOS 15.6+ · Apple Silicon</p>
+</div></div></section>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div><a class="brand" href="#top"><img src="/keybrush/assets/app-icon.png" alt="">KeyBrush</a><p class="tag">Locks your keyboard, mouse and trackpad while you clean your Mac.</p></div>
+<div><h4>App</h4><ul><li><a href="#download">Download</a></li><li><a href="https://github.com/oemurlu/KeyBrush/releases">Release notes</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Open source</h4><ul><li><a href="https://github.com/oemurlu/KeyBrush">Source code</a></li><li><a href="https://github.com/oemurlu/KeyBrush/issues">Report a bug</a></li><li><a href="https://github.com/oemurlu/KeyBrush/blob/main/LICENSE">MIT License</a></li></ul></div>
+<div><h4>Privacy</h4><ul><li class="fact">No data collected</li><li class="fact">No tracking, no account</li><li><a href="/keybrush/privacy/">Privacy policy</a></li></ul></div>
+</div>
+<div class="wrap legal">
+<span>© 2026 KeyBrush · MIT License · Made by <a href="https://github.com/oemurlu">@oemurlu</a> · Version 1.0.0</span>
+<button class="totop" type="button" data-totop>Back to top <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg></button>
+</div>
+</footer>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const nav = document.querySelector('.nav');
+  const stage = document.querySelector('.stage');
+  const hero = $('.hero > .rv');
+  const rail = document.querySelector('[data-rail]');
+
+  // Live mini visuals. Each loops only while it is on screen.
+  const loops = {
+    devices(el) { const c = $('.chip', el); let i = 0;
+      return setInterval(() => { if (i < c.length) c[i].classList.add('on'); i++; if (i > c.length + 3) { c.forEach(x => x.classList.remove('on')); i = 0; } }, 450); },
+    clock(el) { const t = el.querySelector('.clock'), bar = el.querySelector('i'); let s = 30;
+      const draw = () => { t.textContent = '0:' + String(s).padStart(2, '0'); bar.style.transform = `scaleX(${s / 30})`; bar.style.transition = s === 30 ? 'none' : 'transform 1s linear'; };
+      draw(); return setInterval(() => { s = s > 0 ? s - 1 : 30; draw(); }, 1000); },
+    keys(el) { const k = el.querySelector('.keys'), bar = el.querySelector('i'), h = el.querySelector('.hold');
+      const run = () => { h.classList.remove('done'); k.classList.add('press'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)';
+        requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = 'transform 3s linear'; bar.style.transform = 'scaleX(1)'; }));
+        setTimeout(() => { k.classList.remove('press'); h.classList.add('done'); }, 3000); };
+      run(); return setInterval(run, 5200); }
+  };
+  const running = new Map();
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target, kind = el.dataset.viz;
+    if (e.isIntersecting && !running.has(el)) running.set(el, loops[kind](el));
+    if (!e.isIntersecting && running.has(el)) { clearInterval(running.get(el)); running.delete(el); }
+  }), { threshold: 0.4 });
+  if (!reduce) $('[data-viz]').forEach(el => vio.observe(el));
+  else $('.chip').forEach(c => c.classList.add('on'));
+
+  // Countdown inside the second notification.
+  const cnt = document.querySelector('[data-count]'), cbar = document.querySelector('[data-countbar]');
+  let cs = 30, ctimer = null;
+  const ctick = () => { cnt.textContent = '0:' + String(cs).padStart(2, '0'); cbar.style.transition = cs === 30 ? 'none' : 'transform 1s linear'; cbar.style.transform = `scaleX(${cs / 30})`; cs = cs > 0 ? cs - 1 : 30; };
+
+  // Reveal on scroll.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('shown'); io.unobserve(e.target);
+    if (e.target.classList.contains('n2') && !reduce && !ctimer) { ctick(); ctimer = setInterval(ctick, 1000); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+  $('.rv:not(.hero > .rv), .ink, .note').forEach(el => io.observe(el));
+  requestAnimationFrame(() => hero.forEach(el => el.classList.add('shown')));
+
+  document.querySelector('[data-totop]').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    nav.classList.toggle('scrolled', y > 8);
+    if (reduce) return;
+    const hp = Math.min(1, y / (vh * 0.9));
+    hero.forEach(el => { el.style.transition = 'none'; el.style.transform = `translateY(${-hp * 60}px)`; el.style.opacity = 1 - hp * 0.9; });
+    const r = stage.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, 1 - (r.top - vh * 0.12) / (vh * 0.75)));
+    stage.style.transform = `scale(${0.88 + (1 - Math.pow(1 - p, 3)) * 0.12})`;
+    if (rail) {
+      const rr = rail.getBoundingClientRect();
+      const rp = Math.max(0, Math.min(1, (vh * 0.8 - rr.top) / (vh * 0.5)));
+      rail.style.setProperty('--rp', rp);
+      $('.stop', rail).forEach((s, i) => s.classList.toggle('lit', rp >= i / 2 - 0.01));
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  // Hero copy fades in first, then scroll takes over its transform.
+  setTimeout(() => { frame(); }, 1100);
+  nav.classList.toggle('scrolled', scrollY > 8);
+  if (!reduce) stage.style.transform = 'scale(0.88)';
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const pin = document.querySelector('.pin'), inner = pin.firstElementChild;
+  const amap = document.querySelector('.amap'), kb = amap.querySelector('.laptop');
+  const lab = kb.querySelector('[data-kbcount]'), fg = kb.querySelector('.kb-timer .fg');
+  let s = 30; setInterval(() => { s = s > 0 ? s - 1 : 30; lab.textContent = '0:' + String(s).padStart(2, '0'); fg.style.strokeDashoffset = 326.7 * (1 - s / 30); }, 1000);
+
+  const spots = $('.spot', amap), items = $('.legend li', amap), N = items.length;
+  let cur = -1, hover = -1;
+  const mark = i => { if (i === cur) return; cur = i;
+    spots.forEach((x, k) => x.classList.toggle('on', k === i));
+    items.forEach((x, k) => x.classList.toggle('on', k === i));
+    kb.dataset.state = items[i].dataset.state; };
+  // Real pointer movement, focus or a tap previews a step. Scrolling always wins:
+  // it clears the preview, and a pointer that sits still while the page scrolls is ignored.
+  let lastScroll = 0, px = -1, py = -1;
+  const preview = i => { hover = i; mark(i); };
+  [spots, items].forEach(list => list.forEach((el, i) => {
+    el.addEventListener('pointermove', e => {
+      // browsers send fake moves when content scrolls under a still cursor; only real movement counts
+      const moved = Math.abs(e.screenX - px) + Math.abs(e.screenY - py) > 3; px = e.screenX; py = e.screenY;
+      if (e.pointerType === 'mouse' && moved && hover !== i && performance.now() - lastScroll > 250) preview(i);
+    });
+    ['focus', 'click'].forEach(ev => el.addEventListener(ev, () => preview(i)));
+    ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { if (hover === i) { hover = -1; frame(); } }));
+  }));
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) amap.classList.add('shown'); }), { threshold: 0.3 }).observe(amap);
+
+  const PER = 0.3; // screen heights of scroll per step
+  const pinned = () => matchMedia('(min-width: 901px)').matches;
+  const layout = () => {
+    const h = inner.offsetHeight;
+    pin.style.setProperty('--h', h + 'px');
+    pin.style.setProperty('--top', Math.max(72, (innerHeight - h) / 2) + 'px');
+    pin.style.setProperty('--extra', (N * PER * 100) + 'vh');
+  };
+  const vis = amap.querySelector('.anno-vis');
+  const stepMobile = () => {
+    const r = amap.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const below = vis.getBoundingClientRect().bottom, target = below + (innerHeight - below) * 0.35;
+    let best = 0, bd = 1e9;
+    items.forEach((li, k) => { const b = li.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - target); if (d < bd) { bd = d; best = k; } });
+    if (hover < 0) mark(best);
+  };
+  const step = () => {
+    if (!pinned()) return stepMobile();
+    const r = pin.getBoundingClientRect(), top = parseFloat(pin.style.getPropertyValue('--top'));
+    const travel = r.height - inner.offsetHeight;
+    const p = Math.max(0, Math.min(0.9999, (top - r.top) / travel));
+    const x = p * N, i = Math.floor(x);
+    items.forEach((li, k) => li.querySelector('.lp i').style.transform = `scaleX(${k === i ? x - i : 0})`);
+    if (hover < 0) mark(i);
+  };
+
+  const cta1 = document.querySelector('.cta1'), fks = $('.fk', cta1);
+  const frame = () => { step();
+    if (!reduce) { const r = cta1.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2); fks.forEach(k => k.style.translate = `0 ${p * -+k.dataset.depth}px`); } };
+  let tk = false;
+  addEventListener('scroll', () => { lastScroll = performance.now(); hover = -1; if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', () => { layout(); frame(); });
+  layout(); mark(0); frame();
+})();
+</script>
+</body>
+</html>
