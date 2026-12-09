@@ -14,7 +14,8 @@ const plex = (/** @type {400 | 500 | 600} */ w) => [
 export default defineConfig({
   site: "https://oemurlu.dev",
   trailingSlash: "ignore",
-  integrations: [sitemap()],
+  /* the KeyBrush pages are static files in public/keybrush/, so the sitemap has to be told about them */
+  integrations: [sitemap({ customPages: ["https://oemurlu.dev/keybrush/", "https://oemurlu.dev/keybrush/privacy/"] })],
   build: { inlineStylesheets: "always" },
   fonts: [
     {

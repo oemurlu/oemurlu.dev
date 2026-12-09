@@ -49,6 +49,8 @@ export type Project = {
   /** shown on cards and in the sheet, e.g. "2025" or "2024 — now" */
   year: string;
   store: boolean;
+  /** "macOS" for Mac apps; everything else is iOS */
+  platform?: "macOS";
   link: string;
   tag?: string;
   /** one sentence, ~65–85 characters, so cards read as two lines */
@@ -134,6 +136,25 @@ const RAW: ProjectInput[] = [
     logoFile: "logo.png",
   },
   {
+    id: "keybrush",
+    name: "KeyBrush",
+    year: "2026",
+    store: false,
+    platform: "macOS",
+    link: "https://oemurlu.dev/keybrush/",
+    tag: "Open source",
+    sub: "Mac app that locks the keyboard, mouse and trackpad while you clean your Mac.",
+    color: "rgb(52, 108, 235)",
+    did: [
+      ["Lock engine", "Active HID event tap on its own thread, global hotkeys off and kiosk mode, so no key or click gets through."],
+      ["Safety", "Always unlocks on a timer; hold-to-unlock gesture; Touch ID; the Touch Bar is blanked during a lock."],
+      ["Distribution", "Developer ID signing, notarization, DMG and Sparkle auto-updates with EdDSA-signed releases."],
+      ["Quality", "Swift 6 strict concurrency, MVVM + coordinator, system APIs behind protocols, 137 Swift Testing unit tests."],
+    ],
+    stack: ["Swift 6", "SwiftUI + AppKit", "MVVM + Coordinator", "CGEventTap", "Swift Testing", "Sparkle", "Notarization", "6 languages"],
+    logoFile: "logo.png",
+  },
+  {
     id: "rickandmorty",
     name: "Rick and Morty",
     year: "2026",
@@ -203,6 +224,9 @@ const RAW: ProjectInput[] = [
   },
 ];
 
+/** where a project lives, shown next to its year */
+export const where = (p: Pick<Project, "store" | "platform">) => (p.store ? "App Store" : p.platform === "macOS" ? "macOS" : "GitHub");
+
 /** carousel order: the four featured apps first, then the rest */
 export const PROJECTS: Project[] = RAW.map(({ logoFile, ...p }) => ({
   ...p,
@@ -211,19 +235,20 @@ export const PROJECTS: Project[] = RAW.map(({ logoFile, ...p }) => ({
 }));
 
 /** banner order: the order icons are scattered in (matches the prototype) */
-export const BANNER_ORDER = ["pautopia", "pausiberim", "zirve20", "dergice", "rickandmorty", "videogames", "foodorder", "movieworld", "bazaarbundle"];
+export const BANNER_ORDER = ["pautopia", "pausiberim", "zirve20", "dergice", "rickandmorty", "videogames", "foodorder", "movieworld", "bazaarbundle", "keybrush"];
 
 /** scattered banner icons: [left %, top %, size px, rotation deg, float delay s] */
 export const SPOTS: [number, number, number, number, number][] = [
   [6, 8, 64, -8, 0], [40, 0, 58, 6, 0.6], [74, 10, 70, -4, 1.2],
-  [22, 52, 56, 7, 0.9], [56, 46, 66, -6, 1.5], [92, 50, 54, 8, 0.3],
+  [22, 52, 56, 7, 0.9], [56, 46, 58, -6, 1.5], [92, 72, 54, 8, 0.3],
   [4, 100, 60, 6, 0.4], [38, 100, 62, -5, 1.1], [72, 100, 58, 9, 0.7],
+  [94, 0, 66, 5, 1.8],
 ];
 
-/** banner icons on small screens: two staggered rows (5 + 4), [left %, top %] */
+/** banner icons on small screens: two staggered rows (5 + 5), [left %, top %] */
 export const MOBILE_SPOTS: [number, number][] = [
   [0, 4], [25, 0], [50, 6], [75, 0], [100, 4],
-  [12.5, 100], [37.5, 94], [62.5, 100], [87.5, 94],
+  [0, 94], [25, 100], [50, 94], [75, 100], [100, 94],
 ];
 
 /* ---------- background ---------- */

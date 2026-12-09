@@ -180,6 +180,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--line); border-bottom: 0;
 }
 .pc .shots img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.pc .shots.wide div { width: 100%; max-width: none; aspect-ratio: 16 / 10; border-radius: 12px 12px 0 0; }
 
 /* ---------- carousel ---------- */
 .deck {

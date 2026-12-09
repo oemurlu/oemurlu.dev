@@ -2,13 +2,14 @@
 import Band from "./Band.astro";
 import Logo from "./Logo.astro";
 import Shot from "./Shot.astro";
-import { BANNER_ORDER, MOBILE_SPOTS, PROJECTS, SPOTS } from "../data/site";
+import { BANNER_ORDER, MOBILE_SPOTS, PROJECTS, SPOTS, where } from "../data/site";
 
 const byId = new Map(PROJECTS.map((p) => [p.id, p]));
 const banner = BANNER_ORDER.map((id) => byId.get(id)!);
 /* each icon carries its own glow, in that app's logo colour (lightened), so the glows follow the icons on every screen size */
 const light = (c: string) => `color-mix(in srgb, ${c} 82%, white)`;
-const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App Store" : "GitHub"}`;
+const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${where(p)}`;
+const macCount = PROJECTS.filter((p) => p.platform === "macOS").length;
 ---
 
 <Band id="projects" label="Projects">
@@ -16,7 +17,7 @@ const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App St
     <div class="shelf">
       <div class="shelf-txt">
         <h3>Things I've built and shipped.</h3>
-        <p><b>{PROJECTS.length}</b> iOS</p>
+        <p><b>{PROJECTS.length - macCount}</b> iOS{macCount > 0 && <Fragment> · <b>{macCount}</b> macOS</Fragment>}</p>
       </div>
       <ul class="shelf-icons" aria-label="Project icons">
         {
@@ -54,8 +55,11 @@ const meta = (p: (typeof PROJECTS)[number]) => `${p.year} · ${p.store ? "App St
               <span class="go" aria-hidden="true">↗</span>
             </div>
             <p>{p.sub}</p>
-            <div class="shots" aria-hidden="true">
-              {p.shots.slice(0, 3).map((s) => <div><Shot src={s} alt="" /></div>)}
+            {/* Mac apps show one wide window shot instead of three phone screens */}
+            <div class:list={["shots", { wide: p.platform === "macOS" }]} aria-hidden="true">
+              {p.platform === "macOS"
+                ? p.shots.slice(0, 1).map((s) => <div><Shot src={s} alt="" width={400} /></div>)
+                : p.shots.slice(0, 3).map((s) => <div><Shot src={s} alt="" /></div>)}
             </div>
           </a>
         ))

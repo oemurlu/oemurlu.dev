@@ -1,4 +1,4 @@
-import { EDUCATION, LINKS, PROJECTS, SITE, STACK, VOLUNTEERING, WORK } from "./site";
+import { EDUCATION, LINKS, PROJECTS, SITE, STACK, VOLUNTEERING, WORK, where } from "./site";
 
 /* plain Markdown summaries of the site for AI assistants (https://llmstxt.org) */
 
@@ -8,7 +8,6 @@ const background = [
   ...EDUCATION.map((e) => `- **${e.role}**, ${e.org} (${e.date}). ${e.note}`),
   `- **${VOLUNTEERING.role}**, [${VOLUNTEERING.name}](${VOLUNTEERING.href}), ${VOLUNTEERING.org} (${VOLUNTEERING.date}). ${VOLUNTEERING.note}`,
 ].join("\n");
-const where = (p: (typeof PROJECTS)[number]) => (p.store ? "App Store" : "GitHub");
 
 export function llmsTxt() {
   return `# ${SITE.name}
@@ -42,7 +41,7 @@ export function llmsFullTxt() {
 
 - ${where(p)}: ${p.link}
 - Year: ${p.year}${p.tag ? `\n- Note: ${p.tag}` : ""}
-- Platform: iOS
+- Platform: ${p.platform ?? "iOS"}
 
 ${p.sub}
 ${did}
