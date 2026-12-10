@@ -3,6 +3,26 @@
     <channel>
         <title>KeyBrush</title>
         <item>
+            <title>1.0.2</title>
+            <pubDate>Fri, 11 Dec 2026 00:22:59 +0300</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>KeyBrush 1.0.2</h2>
+<ul>
+  <li>Works with macOS 27.3: setup now leads you to System &amp; App Protection Override and explains each step.</li>
+  <li>New "Not working?" help on the permission screen, with steps for your macOS version.</li>
+  <li>A Relaunch button picks up the permission right after you allow it.</li>
+</ul>
+]]></description>
+            <enclosure url="https://oemurlu.dev/keybrush/KeyBrush-1.0.2.dmg" length="3492656" type="application/octet-stream" sparkle:edSignature="LnB8o6WuRcF7OsVqDf1P8HL6wytQKWOfa/5E65jqzSgU3ULoU61APcm4Tqm6CocsVgefrhahcyDeSjmr39V7Cg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://oemurlu.dev/keybrush/KeyBrush5-4.delta" sparkle:deltaFrom="4" length="75190" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="eUPtqJi6L6malkI6ez6oDhIoT3DCeB5KgJmsSXWAByEX55NKNJz2FALsk1rtpDcC3BQ8P1E7koGcyQUiK69MAQ=="/>
+                <enclosure url="https://oemurlu.dev/keybrush/KeyBrush5-3.delta" sparkle:deltaFrom="3" length="81534" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="c3LCAX+QdnbCRI1cRX9lk8v7FFRl49VjiUePNw2re3x7hk8GQ5rbnlW62rDUsugpr2i1x+YUYLBfYcVA0Z6bAw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.1</title>
             <pubDate>Thu, 10 Dec 2026 01:35:36 +0300</pubDate>
             <sparkle:version>4</sparkle:version>
